@@ -1,5 +1,7 @@
 import type { Preview } from '@storybook/react-vite';
 import '../../../packages/core/src/styles/index.css';
+// Storybook shows both appearances side by side, so it loads the marca-2026 fonts.
+import '../../../packages/core/src/styles/fonts-marca-2026.css';
 
 const preview: Preview = {
   parameters: {

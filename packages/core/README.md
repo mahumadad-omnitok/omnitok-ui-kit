@@ -103,6 +103,50 @@ import '@omnitok/ui/styles.css';
 
 > **Note:** The preset provides the theme tokens only. The `styles.css` import is still required for the pre-built component styles.
 
+## Appearances
+
+The kit has two appearances. **Nothing changes by default**: without any attribute the kit looks exactly as in 0.2.x ("actual").
+
+To use the 2026 brand ("Marca 2026"), set the attribute on `<html>` (or any ancestor):
+
+```html
+<html data-appearance="marca-2026">
+```
+
+and load its fonts (Nunito and Raleway, 400-900) **once**, only when you use that appearance:
+
+```typescript
+import '@omnitok/ui/fonts-marca-2026.css';
+```
+
+`styles.css` keeps loading Nunito Sans and Open Sans only; it never loads the marca-2026 fonts.
+
+Colours are CSS variables with the `--omk-` prefix (`rgb(var(--omk-color-primary) / <alpha-value>)`), so they do not clash with shadcn variables (`--primary`, `--ring`...). The preset defines them in `:root`, which is why a project that uses the preset without importing `styles.css` gets them too.
+
+| Token (Tailwind) | actual | marca-2026 |
+|---|---|---|
+| `primary` (CTA) | `#4D4A9D` | `#393689` indigo |
+| `surface-brand` | `#4D4A9D` | `#4D4A9D` purple |
+| `sidebar` | `#211F4B` | `#23205C` navy |
+| `accent` (accent and active state only) | `#FF177B` | `#FF177B` |
+| `chart-1` to `chart-8` | generic palette | derived from the brand |
+
+Constant in both appearances: `brand-{indigo,purple,magenta,celeste,navy}` with the allowed tints `-70 -50 -30 -10`, `brand-ice` (`#E4F3FF`), `module-{dsa,content,pim,suite}`, and two accessibility variants that are not tints: `brand-celeste-text` (`#1A75A0`, 5.13:1 on white and 4.53:1 on ice; the manual's `#1F87B5` does not reach 4.5:1) and `brand-magenta-fill` (`#E0156D`, the magenta that can carry normal-size white text, 4.67:1). White text on `#FF177B` is a documented exception (3.71:1): large text only.
+
+Typography: `font-display` (Nunito), `font-kicker` and the `.kicker` utility (Raleway, uppercase, wide tracking). `font-sans` follows the appearance.
+
+See Storybook: *Design System / Tokens* (both appearances side by side) and *Design System / Contraste*.
+
+### Brand assets
+
+`@omnitok/ui/brand` exports `OmnitokLogo`, `ModuleLockup`, `ModuleGlyph` and `ModuleAppIcon`, built from the official brand-kit files (`assets/brand/`, unmodified; hashes in `assets/brand/SHA256SUMS`). They live in their own entry because the logo files are inlined (~315 KB as base64) and must not weigh on `@omnitok/ui` for those who do not use them.
+
+```typescript
+import { OmnitokLogo } from '@omnitok/ui/brand';
+
+<OmnitokLogo variant="isotipo" className="h-8 w-auto" />
+```
+
 ## Available Components
 
 ### Basic Components

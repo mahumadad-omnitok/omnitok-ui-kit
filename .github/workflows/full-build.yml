@@ -49,6 +49,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Test core package
+        run: pnpm --filter @omnitok/ui test
+
       - name: Build core package
         run: pnpm build:core
 
