@@ -1,0 +1,12 @@
+/*
+ * Fonts of the "marca-2026" appearance: Nunito (headings, figures, body) and
+ * Raleway (kickers), weights 400-900.
+ *
+ * Not imported by styles.css: the default appearance keeps loading Nunito Sans +
+ * Open Sans only. Load this file once, and only when the appearance is used:
+ *
+ *   import '@omnitok/ui/fonts-marca-2026.css';
+ *
+ * (or the same <link> in the consumer's index.html, but then not both).
+ */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400..900&family=Raleway:wght@400..900&display=swap');

@@ -1,19 +1,67 @@
+import plugin from 'tailwindcss/plugin';
+import { appearanceRules, fontDisplay, fontKicker, TINTS } from './tokens.js';
+
+// Colours that change with the appearance are CSS variables ("r g b" channels,
+// prefix --omk-). tokens.js defines them: :root holds the "actual" values (what
+// 0.2.x shipped) and [data-appearance="marca-2026"] holds the 2026 brand.
+const color = (name) => `rgb(var(--omk-${name}) / <alpha-value>)`;
+const tints = (name) => ({
+  DEFAULT: color(`brand-${name}`),
+  ...Object.fromEntries(TINTS.map((pct) => [pct, color(`brand-${name}-${pct}`)])),
+});
+
 /** @type {import('tailwindcss').Config} */
 export default {
+  plugins: [
+    plugin(({ addBase, addComponents }) => {
+      addBase(appearanceRules());
+      addComponents({
+        // Kickers and uppercase labels (brand manual: Raleway, uppercase, wide tracking)
+        '.kicker': {
+          fontFamily: fontKicker.map((f) => (f.includes(' ') ? `'${f}'` : f)).join(', '),
+          fontWeight: '700',
+          textTransform: 'uppercase',
+          letterSpacing: '0.14em',
+        },
+      });
+    }),
+  ],
   theme: {
     extend: {
       colors: {
-        // Brand Colors
-        sidebar: '#211f4b',
+        // Brand Colors (variables: they change with the appearance)
+        sidebar: {
+          DEFAULT: color('color-sidebar'),
+          foreground: color('color-sidebar-foreground'),
+        },
         primary: {
-          DEFAULT: '#4D4A9D',
-          dark: '#3d3a8c',
-          light: '#6b68b3',
+          DEFAULT: color('color-primary'),
+          dark: color('color-primary-dark'),
+          light: color('color-primary-light'),
+          foreground: color('color-primary-foreground'),
         },
         accent: {
-          DEFAULT: '#FF177B',
-          dark: '#e0156d',
-          light: '#ff4a96',
+          DEFAULT: color('color-accent'),
+          dark: color('color-accent-dark'),
+          light: color('color-accent-light'),
+        },
+        'surface-brand': color('color-surface-brand'),
+
+        // Brand manual 2026 (constant in every appearance). Tints: 70/50/30/10 only.
+        brand: {
+          indigo: tints('indigo'),
+          purple: tints('purple'),
+          magenta: { ...tints('magenta'), fill: color('brand-magenta-fill') },
+          celeste: { ...tints('celeste'), text: color('brand-celeste-text') },
+          navy: tints('navy'),
+          ice: color('brand-ice'),
+        },
+        // Module colours (DSA indigo, Content magenta, PIM celeste, Suite navy)
+        module: {
+          dsa: color('module-dsa'),
+          content: color('module-content'),
+          pim: color('module-pim'),
+          suite: color('module-suite'),
         },
 
         // Auxiliary Colors
@@ -69,21 +117,15 @@ export default {
           dark: '#2563eb',
         },
 
-        // BI Chart Colors
-        chart: {
-          1: '#4D4A9D',
-          2: '#FF177B',
-          3: '#00C49F',
-          4: '#FFBB28',
-          5: '#0088FE',
-          6: '#FF8042',
-          7: '#8884D8',
-          8: '#82CA9D',
-        },
+        // BI Chart Colors (variables: derived from the brand in marca-2026)
+        chart: Object.fromEntries([1, 2, 3, 4, 5, 6, 7, 8].map((n) => [n, color(`chart-${n}`)])),
       },
 
       fontFamily: {
-        sans: ['Nunito Sans', 'system-ui', 'sans-serif'],
+        // Body font follows the appearance: Nunito Sans (actual) / Nunito (marca-2026)
+        sans: 'var(--omk-font-sans)',
+        display: fontDisplay,
+        kicker: fontKicker,
         mono: ['Open Sans', 'monospace'],
       },
 
@@ -118,8 +160,10 @@ export default {
       },
 
       backgroundImage: {
-        'gradient-active': 'linear-gradient(90deg, #FF177B 0%, #4D4A9D 100%)',
-        'gradient-brand': 'linear-gradient(135deg, #4D4A9D 0%, #FF177B 100%)',
+        'gradient-active':
+          'linear-gradient(90deg, rgb(var(--omk-color-accent)) 0%, rgb(var(--omk-color-primary)) 100%)',
+        'gradient-brand':
+          'linear-gradient(135deg, rgb(var(--omk-color-primary)) 0%, rgb(var(--omk-color-accent)) 100%)',
       },
 
       animation: {

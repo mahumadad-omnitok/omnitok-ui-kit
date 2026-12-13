@@ -70,7 +70,7 @@
   }
 
   html {
-    font-family: 'Nunito Sans', system-ui, sans-serif;
+    font-family: var(--omk-font-sans);
   }
 
   body {
@@ -86,7 +86,7 @@
 
   /* Gradient active state for sidebar */
   .gradient-active {
-    background: linear-gradient(90deg, #FF177B 0%, #4D4A9D 100%);
+    background: linear-gradient(90deg, rgb(var(--omk-color-accent)) 0%, rgb(var(--omk-color-primary)) 100%);
   }
 }
 
