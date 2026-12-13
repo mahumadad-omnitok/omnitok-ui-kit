@@ -2,6 +2,28 @@
 
 Versions before 0.3.0: see `git log`.
 
+## 0.5.0
+
+Two additions to `Button` so admin-ui can drop its raw `<button>` elements (OKN-1170). Nothing that existed changes: the compiled CSS keeps every previous rule. `outline-neutral` renders what admin-ui renders today, except a darker border (see Added).
+
+### Added
+- `Button` variant `outline-neutral`: secondary button with a 1px grey border, white surface and a light hover (`bg-control-surface text-control-surface-foreground border border-control-border hover:bg-control-hover focus:ring-primary`). It is **not** `outline` (2px primary border that fills with primary on hover), which is unchanged. The name pairs with `outline` and says how it differs; `neutral` was taken by the filled grey button. Works with `loading`, `disabled`, `fullWidth` and the sizes. Use `size="sm"` plus `className="min-h-11"` for admin-ui's `min-h-11 rounded-md border ... px-3 text-sm` buttons.
+- `Button` size `icon-xs`, for the small X that removes or clears something inside a chip or a search box: a 16px round box (`h-4 w-4 p-0 shrink-0 rounded-full`) with a 12px icon. The icon size is `[:where(&)_svg]:size-3`, with zero specificity, so a class on the `svg` (e.g. `size-4`) overrides it. While `loading` it shows only the spinner (12px), not the children. It has no text: **`aria-label` is required** (documented in the JSDoc and Storybook). It sets no `position`, so it can take `absolute` directly. **There is no hidden touch area**: a 32px `::before` was tried and dropped because it added scroll to `overflow-auto` chip lists, took clicks from neighbouring controls (and stayed active when disabled). The 16px target meets WCAG 2.5.8 through the spacing exception (a 24px circle centred on it must not touch another target): leave at least 4px to a neighbouring control and 8px to another `icon-xs`.
+- `Button` variant `inherit`: transparent, takes the colour of its container (`text-inherit`), fades on hover (`hover:opacity-70`) and focuses with the brand ring (`focus:ring-primary`). It is the X of a coloured chip. Chosen over a `ghost` option because `ghost` variants all fix a colour, and over a new prop because a variant is how the kit already picks colour.
+- Control tokens (`--omk-control-*`, "r g b" channels), used by `outline-neutral`: `surface`, `surface-foreground`, `border`, `hover`. Default = admin-ui's classes (white, `#111827` (its `--foreground`), neutral-50 `#FAFAFA` hover) except the border: neutral-500 `#737373` (4.74:1 on white, passes WCAG 1.4.11), **more marked than the neutral-400 `#A3A3A3` admin-ui uses today**. Marca 2026: white, navy text, navy-70 border `#65638D`, ice hover. Tailwind preset: `bg-control-surface`, `text-control-surface-foreground`, `border-control-border`, `bg-control-hover`.
+- Storybook: Button stories for `outline-neutral` (both appearances) and `icon-xs` (chips and search box), and the new contrast pairs in Design System/Contraste.
+- Tests: `tests/button.test.tsx` (there was none for `Button`): classes, focus ring, disabled/loading, compiled CSS of the tokens in both appearances, contrast, `icon-xs` (no pseudo-element, loading, icon size override), `inherit`, and the classes of every variant and size unchanged.
+
+### Requires a decision (design)
+- **`outline-neutral` hover is neutral-50** (admin-ui's `hover:bg-neutral-50`), lighter than the overlay hover (`#F3F4F6`) used by the menus.
+
+### Migration (admin-ui)
+- admin-ui does not use the kit's Tailwind preset: the classes of the kit components reach it through `@omnitok/ui/styles.css`, and its own overrides work because that CSS is imported before `index.css`. If admin-ui adopts the preset one day, that order changes.
+- admin-ui's `src/components/ui/button.tsx` wrapper has its own `variant` and `size` types and falls back to `primary`/`md` for unknown values. To use the new API either import `Button` from `@omnitok/ui` or extend the wrapper to accept `outline-neutral`, `inherit` and `icon-xs` (done in admin-ui after this release is merged; nothing to do in this repo).
+- Replace the raw `<button className="min-h-11 rounded-md border border-neutral-400 bg-white px-3 text-sm font-semibold ...">` with `<Button variant="outline-neutral" size="sm" className="min-h-11">`. The border is darker (neutral-500). The kit's base adds `font-medium` and `focus:ring-offset-2`; pass `className="font-semibold"` if the weight matters. A different text colour (`text-primary`) goes in `className`: the kit does not merge conflicting classes, so check the result in the compiled CSS order.
+- Replace the X of a chip with `<Button size="icon-xs" variant="inherit" aria-label="..."><X /></Button>`: it takes the chip's colour and is round by default. For a search box use `variant="neutral" ghost` and `className="absolute ..."`. Keep the spacing described above around it.
+- Update `@omnitok/ui` to ≥ 0.5.0 (after the merge, refresh the lockfile of the app: it installs the kit from the `pkg` branch).
+
 ## 0.4.0
 
 Overlays moved from admin-ui's local shadcn files to the kit, with the same API. **The default appearance is what admin-ui renders today.** Nothing that existed changes: the compiled CSS keeps every previous rule.
