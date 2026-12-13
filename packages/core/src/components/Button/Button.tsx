@@ -13,7 +13,8 @@ export type ButtonVariant =
   | 'rose'
   | 'teal'
   | 'outline'
-  | 'outline-neutral';
+  | 'outline-neutral'
+  | 'inherit';
 export type ButtonSize = 'xs' | 'sm' | 'md' | 'lg' | 'icon-xs';
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -21,9 +22,14 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
   /**
    * Button size. `icon-xs` is for the small X that removes or clears something inside
-   * a chip or a search box: a 16px square for a 12px icon whose touch area is
-   * extended to 32px without growing the chip. It has no text, so **`aria-label`
-   * is required** (e.g. `aria-label="Quitar etiqueta"`).
+   * a chip or a search box: a 16px round box for a 12px icon (override the icon with
+   * a class on the `svg`, e.g. `size-4`). It has no text, so **`aria-label` is
+   * required** (e.g. `aria-label="Quitar etiqueta"`). While `loading` it shows only
+   * the spinner. The 16px target meets WCAG 2.5.8 through the spacing exception: a
+   * 24px circle centred on it must not touch another target, so leave at least 4px
+   * to a neighbouring control and 8px to another `icon-xs`. There is no hidden
+   * touch area on purpose: it would add scroll to `overflow-auto` chip lists and
+   * steal clicks from neighbours.
    */
   size?: ButtonSize;
   /** Show loading spinner */
@@ -57,6 +63,8 @@ const variantStyles: Record<ButtonVariant, string> = {
   // outline above: 1px border, white surface, hover tints the surface instead of filling it.
   'outline-neutral':
     'bg-control-surface text-control-surface-foreground border border-control-border hover:bg-control-hover focus:ring-primary',
+  // The X of a coloured chip: takes the chip's colour, fades on hover, brand focus ring
+  inherit: 'bg-transparent text-inherit hover:opacity-70 focus:ring-primary',
 };
 
 const ghostStyles: Partial<Record<ButtonVariant, string>> = {
@@ -77,9 +85,8 @@ const sizeStyles: Record<ButtonSize, string> = {
   sm: 'px-3 py-1.5 text-sm gap-1.5',
   md: 'px-4 py-2 text-base gap-2',
   lg: 'px-6 py-3 text-lg gap-2.5',
-  // 16px box, 12px icon; the before: layer is the touch area (16 + 2 x 8 = 32px)
-  'icon-xs':
-    "relative h-4 w-4 shrink-0 p-0 text-xs [&_svg]:size-3 before:absolute before:-inset-2 before:content-['']",
+  // 16px round box, 12px icon. :where() keeps the icon size below any class on the svg
+  'icon-xs': 'h-4 w-4 shrink-0 p-0 text-xs [:where(&)_svg]:size-3',
 };
 
 const loaderSize: Record<ButtonSize, number> = {
@@ -115,7 +122,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         disabled={isDisabled}
         className={cn(
           // Base styles
-          'inline-flex items-center justify-center font-medium rounded-md',
+          'inline-flex items-center justify-center font-medium',
+          size === 'icon-xs' ? 'rounded-full' : 'rounded-md',
           'transition-colors duration-200',
           'focus:outline-none focus:ring-2 focus:ring-offset-2',
           // Variant styles
@@ -131,7 +139,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         {...props}
       >
         {loading ? <Loader2 className="animate-spin" size={loaderSize[size]} /> : leftIcon}
-        {children}
+        {!(loading && size === 'icon-xs') && children}
         {!loading && rightIcon}
       </button>
     );

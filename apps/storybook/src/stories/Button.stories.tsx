@@ -26,6 +26,7 @@ const meta: Meta<typeof Button> = {
         'teal',
         'outline',
         'outline-neutral',
+        'inherit',
       ],
     },
     size: {
@@ -287,10 +288,10 @@ export const OutlineNeutralMarca2026: Story = {
   parameters: { docs: { story: { inline: false, iframeHeight: 120 } } },
 };
 
-const Chip = ({ children, label }: { children: React.ReactNode; label: string }) => (
-  <span className="inline-flex items-center gap-1 rounded-full bg-neutral-100 px-3 py-1 text-sm text-neutral-800">
+const Chip = ({ children, label, className = '' }: { children: React.ReactNode; label: string; className?: string }) => (
+  <span className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-sm ${className}`}>
     {children}
-    <Button size="icon-xs" variant="neutral" ghost aria-label={label}>
+    <Button size="icon-xs" variant="inherit" aria-label={label}>
       <X />
     </Button>
   </span>
@@ -298,22 +299,28 @@ const Chip = ({ children, label }: { children: React.ReactNode; label: string })
 
 /**
  * Tamaño `icon-xs`: la X chica que quita una etiqueta o limpia un buscador.
- * La caja es de 16 px con un icono de 12 px (el `svg` interno se fija en `size-3`),
- * y el área táctil se extiende a 32 px con un pseudo-elemento, sin agrandar el chip.
+ * Caja redonda de 16 px con icono de 12 px. Para que tome el color del chip usa
+ * `variant="inherit"` (hereda el color, baja la opacidad al hover y enfoca con el ring de marca).
  *
  * **`aria-label` es obligatorio**: el botón no tiene texto, así que sin él un lector de
  * pantalla anuncia solo "botón". Que diga qué quita ("Quitar etiqueta Zapatos"), no "X".
  *
- * El tamaño fija `position: relative` (ancla el área táctil). Para posicionarlo con `absolute`,
- * envuélvelo en un elemento, como en el buscador de abajo.
+ * **Área táctil (WCAG 2.5.8):** no hay área oculta (agregaba scroll a las listas `overflow-auto`
+ * y robaba clics a los vecinos). Los 16 px cumplen por la excepción de espaciado: un círculo de
+ * 24 px centrado en el botón no puede tocar otro control. Deja al menos 4 px (`gap-1`) hasta un
+ * vecino y 8 px (`gap-2`) hasta otro `icon-xs`.
+ *
+ * Si el icono debe medir otra cosa, ponle una clase al `svg` (p. ej. `size-4`): gana al 12 px por defecto.
+ * Con `loading` muestra solo el spinner. Se puede posicionar con `absolute` directamente.
  */
 export const IconXs: Story = {
   name: 'Size icon-xs',
   render: () => (
     <div className="flex flex-col items-start gap-6">
       <div className="flex flex-wrap items-center gap-2">
-        <Chip label="Quitar etiqueta Zapatos">Zapatos</Chip>
-        <Chip label="Quitar etiqueta Verano">Verano</Chip>
+        <Chip label="Quitar etiqueta Zapatos" className="bg-amber-600 text-white">Zapatos</Chip>
+        <Chip label="Quitar etiqueta Verano" className="bg-neutral-100 text-neutral-800">Verano</Chip>
+        <Chip label="Quitar etiqueta Oferta" className="bg-indigo-100 text-indigo-900">Oferta</Chip>
       </div>
       <div className="relative w-64">
         <input
@@ -321,12 +328,13 @@ export const IconXs: Story = {
           defaultValue="zapatillas"
           className="h-10 w-full rounded-md border border-neutral-300 pl-3 pr-9 text-sm"
         />
-        {/* icon-xs ya es position: relative (ancla su área táctil): para posicionarlo, envuélvelo */}
-        <span className="absolute right-3 top-3 flex">
-          <Button size="icon-xs" variant="neutral" ghost aria-label="Limpiar búsqueda">
-            <X />
-          </Button>
-        </span>
+        <Button size="icon-xs" variant="neutral" ghost aria-label="Limpiar búsqueda" className="absolute right-3 top-3.5">
+          <X className="size-4" />
+        </Button>
+      </div>
+      <div className="flex gap-2">
+        <Button size="icon-xs" variant="neutral" aria-label="Quitando" loading><X /></Button>
+        <Button size="icon-xs" variant="neutral" aria-label="Quitar (deshabilitado)" disabled><X /></Button>
       </div>
     </div>
   ),

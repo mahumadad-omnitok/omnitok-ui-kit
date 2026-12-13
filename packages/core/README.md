@@ -150,7 +150,7 @@ import { OmnitokLogo } from '@omnitok/ui/brand';
 ## Available Components
 
 ### Basic Components
-- `Button` - Customizable button with variants and sizes. `variant="outline-neutral"` is the grey-bordered secondary button (`outline` is the primary-bordered one); `size="icon-xs"` is the small X that removes or clears something inside a chip or search box (**`aria-label` is required**)
+- `Button` - Customizable button with variants and sizes. `variant="outline-neutral"` is the grey-bordered secondary button (`outline` is the primary-bordered one); `size="icon-xs"` is the small X that removes or clears something inside a chip or search box (**`aria-label` is required**; `variant="inherit"` takes the chip's colour)
 - `Input` - Text input field
 - `Select` - Dropdown select component
 - `Textarea` - Multi-line text input
