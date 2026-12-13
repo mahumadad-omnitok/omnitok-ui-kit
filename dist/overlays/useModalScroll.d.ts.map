@@ -1,0 +1,1 @@
+{"version":3,"file":"useModalScroll.d.ts","sourceRoot":"","sources":["../../src/overlays/useModalScroll.ts"],"names":[],"mappings":"AAAA,OAAO,EAA+B,KAAK,SAAS,EAAE,MAAM,OAAO,CAAC;AAEpE,UAAU,oBAAoB;IAC5B,SAAS,EAAE,SAAS,CAAC,cAAc,CAAC,CAAC;IACrC,WAAW,EAAE,OAAO,CAAC;IACrB,aAAa,EAAE,OAAO,CAAC;IACvB,YAAY,EAAE,OAAO,CAAC;CACvB;AAED,kGAAkG;AAClG,wBAAgB,cAAc,IAAI,oBAAoB,CA6BrD"}

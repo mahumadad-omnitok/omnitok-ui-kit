@@ -1,0 +1,1 @@
+{"version":3,"file":"ScrollIndicator.d.ts","sourceRoot":"","sources":["../../src/overlays/ScrollIndicator.tsx"],"names":[],"mappings":"AAGA,UAAU,oBAAoB;IAC5B,WAAW,EAAE,OAAO,CAAC;IACrB,aAAa,EAAE,OAAO,CAAC;IACvB,YAAY,EAAE,OAAO,CAAC;IACtB,SAAS,CAAC,EAAE,MAAM,CAAC;CACpB;AAED,8EAA8E;AAC9E,wBAAgB,eAAe,CAAC,EAAE,WAAW,EAAE,aAAa,EAAE,YAAY,EAAE,SAAS,EAAE,EAAE,oBAAoB,kDAgC5G"}

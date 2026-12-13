@@ -1,5 +1,6 @@
 import plugin from 'tailwindcss/plugin';
-import { appearanceRules, fontDisplay, fontKicker, TINTS } from './tokens.js';
+import animate from 'tailwindcss-animate';
+import { appearanceRules, fontDisplay, fontKicker, TINTS, zIndexScale } from './tokens.js';
 
 // Colours that change with the appearance are CSS variables ("r g b" channels,
 // prefix --omk-). tokens.js defines them: :root holds the "actual" values (what
@@ -13,6 +14,8 @@ const tints = (name) => ({
 /** @type {import('tailwindcss').Config} */
 export default {
   plugins: [
+    // animate-in / animate-out / fade-in-0 / zoom-in-95 / slide-in-from-*: used by the overlays
+    animate,
     plugin(({ addBase, addComponents }) => {
       addBase(appearanceRules());
       addComponents({
@@ -117,6 +120,26 @@ export default {
           dark: '#2563eb',
         },
 
+        // Overlays (Dialog, Popover, menus...): variables, they change with the appearance
+        overlay: {
+          surface: { DEFAULT: color('overlay-surface'), foreground: color('overlay-surface-foreground') },
+          muted: { DEFAULT: color('overlay-muted'), foreground: color('overlay-muted-foreground') },
+          hover: { DEFAULT: color('overlay-hover'), foreground: color('overlay-hover-foreground') },
+          border: color('overlay-border'),
+          background: color('overlay-background'),
+          ring: color('overlay-ring'),
+          backdrop: color('overlay-backdrop'),
+          glass: color('overlay-glass'),
+          divider: color('overlay-divider'),
+          'title-from': color('overlay-title-from'),
+          'title-to': color('overlay-title-to'),
+          'text-secondary': color('overlay-text-secondary'),
+          'tint-from': color('overlay-tint-from'),
+          'tint-to': color('overlay-tint-to'),
+          scroll: color('overlay-scroll'),
+          'scroll-thumb': color('overlay-scroll-thumb'),
+        },
+
         // BI Chart Colors (variables: derived from the brand in marca-2026)
         chart: Object.fromEntries([1, 2, 3, 4, 5, 6, 7, 8].map((n) => [n, color(`chart-${n}`)])),
       },
@@ -146,11 +169,21 @@ export default {
         '88': '22rem',
         sidebar: '260px',
         'sidebar-collapsed': '64px',
+        overlay: 'var(--omk-overlay-padding)',
+        'overlay-compact': 'var(--omk-overlay-padding-compact)',
       },
 
       borderRadius: {
         DEFAULT: '8px',
+        'overlay-modal': 'var(--omk-overlay-radius-modal)',
+        'overlay-alert': 'var(--omk-overlay-radius-alert)',
+        'overlay-popup': 'var(--omk-overlay-radius-popup)',
+        'overlay-item': 'var(--omk-overlay-radius-item)',
+        'overlay-control': 'var(--omk-overlay-radius-control)',
       },
+
+      // Stacking order of the overlays (values in tokens.js)
+      zIndex: Object.fromEntries(Object.keys(zIndexScale).map((k) => [k, `var(--omk-z-${k})`])),
 
       boxShadow: {
         card: '0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)',

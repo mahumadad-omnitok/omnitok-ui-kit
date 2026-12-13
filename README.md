@@ -187,9 +187,40 @@ import { OmnitokLogo } from '@omnitok/ui/brand';
 - `KanbanBoard` - Kanban board layout
 - `DraggableCard` - Draggable card component
 
+## Overlays (`@omnitok/ui/overlays`)
+
+Radix-based overlays with the same API as the shadcn files of admin-ui (same export names and props), so an app can swap its local copies for these. They live in their own entry point, so apps that do not use them do not need Radix.
+
+```tsx
+import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle } from '@omnitok/ui/overlays';
+```
+
+Install the Radix packages you use next to the kit (they are optional peer dependencies, so the app and the kit share one copy; two copies of Radix break portals and focus scopes):
+
+| Component | Peer dependency |
+| --- | --- |
+| `Dialog`, `Sheet` | `@radix-ui/react-dialog` `^1.1.2` |
+| `AlertDialog` | `@radix-ui/react-alert-dialog` `^1.1.1` |
+
+`tailwindcss-animate` is registered by the preset (`animate-in`, `fade-in-0`, `zoom-in-95`, `slide-in-from-*`), as admin-ui already does. It also adds `animation-duration` / `animation-timing-function` to the `duration-*` / `ease-*` utilities, which only matters for an element that has both a CSS animation and one of those classes.
+
+By default they look exactly like admin-ui today. Under `data-appearance="marca-2026"` (on `<html>`: overlays render in a portal under `<body>`) they take the brand through the `--omk-overlay-*` tokens, and layering through the `--omk-z-*` scale (`z-modal`, `z-popover`, `z-tooltip`...).
+
+### Which one to use
+
+| Need | Use | Why |
+| --- | --- | --- |
+| A form or content in a modal, with scroll, a sticky header and footer | `Dialog` | Radix: focus trap, Escape, `aria-labelledby` from `DialogTitle`, portal |
+| "Are you sure?" that must be answered (no click-outside close) | `AlertDialog` | `role="alertdialog"`, focus starts on Cancel |
+| A panel that slides from an edge | `Sheet` (`side`) | Same Radix dialog docked to an edge |
+| Existing apps of the kit that already use them | `Modal`, `SidePanel` | Not removed and not changed; their API is controlled (`open`/`onClose`) and they have no focus trap |
+
+`Modal`, `Dropdown`, `SidePanel` and `Toast` stay as they are. The new overlays are an addition for apps that follow the shadcn API (admin-ui); new screens in other apps can use either, but prefer the Radix ones for anything modal because of the focus handling.
+
 ## Peer Dependencies
 
 This library requires the following peer dependencies:
 
 - `react` >= 18.0.0
 - `react-dom` >= 18.0.0
+- `@radix-ui/react-*`: only for `@omnitok/ui/overlays` (optional, see above)
