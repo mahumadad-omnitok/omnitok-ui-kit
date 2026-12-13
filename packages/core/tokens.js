@@ -161,6 +161,90 @@ export const fonts = {
 export const fontDisplay = ['Nunito', 'Nunito Sans', 'system-ui', 'sans-serif'];
 export const fontKicker = ['Raleway', 'Nunito Sans', 'system-ui', 'sans-serif'];
 
+
+// ---------------------------------------------------------------------------
+// Overlays (Dialog, AlertDialog, Sheet, Popover, menus, Tooltip, HoverCard, Command)
+// ---------------------------------------------------------------------------
+
+/**
+ * Surface neutrals of the overlays, "actual" appearance. They are the values
+ * admin-ui renders today (its shadcn variables --popover, --border, --muted,
+ * --accent, --background, --ring and the Tailwind grays of Dialog), so moving the
+ * components to the kit changes nothing. Do not edit without a major decision.
+ */
+export const overlayActual = {
+  'overlay-surface': '#FFFFFF',
+  'overlay-surface-foreground': '#111827',
+  'overlay-border': '#E5E7EB',
+  'overlay-muted': '#F3F4F6',
+  'overlay-muted-foreground': '#6B7280',
+  'overlay-hover': '#F3F4F6',
+  'overlay-hover-foreground': '#384352',
+  'overlay-background': '#F9FAFB',
+  'overlay-ring': '#4C499C',
+  'overlay-backdrop': '#000000',
+  // Dialog "glass" look (admin-ui writes these as Tailwind gray/blue/purple classes)
+  'overlay-glass': '#FFFFFF',
+  'overlay-divider': '#F3F4F6',
+  'overlay-title-from': '#111827',
+  'overlay-title-to': '#374151',
+  'overlay-text-secondary': '#4B5563',
+  'overlay-tint-from': '#EFF6FF',
+  'overlay-tint-to': '#FAF5FF',
+  'overlay-scroll': '#9CA3AF',
+  'overlay-scroll-thumb': '#D1D5DB',
+};
+
+/** Overlays in marca-2026: navy text, ice surfaces for hover and background, indigo ring and navy backdrop. */
+export const overlayMarca2026 = {
+  'overlay-surface-foreground': brandScale.navy,
+  'overlay-border': brandScale['indigo-10'],
+  'overlay-muted': brandScale.ice,
+  'overlay-muted-foreground': brandScale['navy'],
+  'overlay-hover': brandScale.ice,
+  'overlay-hover-foreground': brandScale.navy,
+  'overlay-background': brandScale.ice,
+  'overlay-ring': brandScale.indigo,
+  'overlay-backdrop': brandScale.navy,
+  'overlay-divider': brandScale['indigo-10'],
+  'overlay-title-from': brandScale.navy,
+  'overlay-title-to': brandScale.indigo,
+  'overlay-text-secondary': brandScale.navy,
+  'overlay-tint-from': brandScale.ice,
+  'overlay-tint-to': brandScale['purple-10'],
+};
+
+/**
+ * Overlay radii and paddings (same in every appearance). One token per kind of
+ * overlay, each with the value its admin-ui component has today: Dialog is
+ * rounded-2xl and AlertDialog rounded-lg, so they stay two tokens until design
+ * picks one value (see CHANGELOG, "requires a decision").
+ */
+export const overlayLayout = {
+  '--omk-overlay-radius-modal': '1rem',
+  '--omk-overlay-radius-alert': '0.5rem',
+  '--omk-overlay-radius-popup': 'calc(0.5rem - 2px)',
+  '--omk-overlay-radius-item': 'calc(0.5rem - 4px)',
+  '--omk-overlay-radius-control': '0.5rem',
+  '--omk-overlay-padding': '1.5rem',
+  '--omk-overlay-padding-compact': '1rem',
+};
+
+/**
+ * Stacking order. admin-ui puts every overlay on z-50 and relies on the order of
+ * the portals in the DOM; here a popover, menu or select opened from inside a
+ * modal is always above it. Modal and backdrop keep 50.
+ */
+export const zIndexScale = {
+  sticky: 10,
+  overlay: 50,
+  modal: 50,
+  dropdown: 60,
+  popover: 60,
+  toast: 70,
+  tooltip: 80,
+};
+
 /** Legacy hex variables of styles/index.css that the appearance also overrides. */
 export const legacyHexVars = {
   'color-sidebar': '--color-sidebar',
@@ -190,6 +274,9 @@ export const appearanceRules = () => {
   return {
     ':root': {
       ...channelVars(actual),
+      ...channelVars(overlayActual),
+      ...overlayLayout,
+      ...Object.fromEntries(Object.entries(zIndexScale).map(([k, v]) => [`--omk-z-${k}`, String(v)])),
       ...brand,
       ...modules,
       '--omk-font-sans': fonts.actual,
@@ -197,6 +284,7 @@ export const appearanceRules = () => {
     // :root[...] outranks :root, so the appearance wins wherever it is declared
     [`:root${selector}, ${selector}`]: {
       ...channelVars(marca2026),
+      ...channelVars(overlayMarca2026),
       ...legacy,
       '--omk-font-sans': fonts['marca-2026'],
     },

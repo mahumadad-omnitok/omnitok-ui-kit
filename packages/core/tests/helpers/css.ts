@@ -1,10 +1,12 @@
 import { readFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import postcss, { type Root, type Rule } from 'postcss';
 import tailwindcss from 'tailwindcss';
 import config from '../../tailwind.config';
 
-export const corePath = fileURLToPath(new URL('../../', import.meta.url));
+// fileURLToPath(string), not new URL(...): under jsdom the URL global is not Node's
+export const corePath = resolve(dirname(fileURLToPath(import.meta.url)), '../..') + '/';
 const indexCssPath = `${corePath}src/styles/index.css`;
 
 /** Compiles src/styles/index.css with the real tailwind.config.ts, as `pnpm build:css` does. */
