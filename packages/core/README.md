@@ -201,8 +201,14 @@ Install the Radix packages you use next to the kit (they are optional peer depen
 | --- | --- |
 | `Dialog`, `Sheet` | `@radix-ui/react-dialog` `^1.1.2` |
 | `AlertDialog` | `@radix-ui/react-alert-dialog` `^1.1.1` |
+| `Popover` | `@radix-ui/react-popover` `^1.1.1` |
+| `DropdownMenu` | `@radix-ui/react-dropdown-menu` `^2.1.1` |
+| `Tooltip` | `@radix-ui/react-tooltip` `^1.1.4` |
+| `HoverCard` | `@radix-ui/react-hover-card` `^1.1.1` |
+| `ContextMenu` | `@radix-ui/react-context-menu` `^2.2.1` |
+| `Command`, `CommandDialog` | `cmdk` `^1.0.0` (and `@radix-ui/react-dialog` for `CommandDialog`) |
 
-`tailwindcss-animate` is registered by the preset (`animate-in`, `fade-in-0`, `zoom-in-95`, `slide-in-from-*`), as admin-ui already does. It also adds `animation-duration` / `animation-timing-function` to the `duration-*` / `ease-*` utilities, which only matters for an element that has both a CSS animation and one of those classes.
+`tailwindcss-animate` is registered by the preset (`animate-in`, `fade-in-0`, `zoom-in-95`, `slide-in-from-*`). If your app already registers it, remove it from your `plugins` to avoid emitting its rules twice. It also adds `animation-duration` / `animation-timing-function` to the `duration-*` / `ease-*` utilities, which only matters for an element that has both a CSS animation and one of those classes.
 
 By default they look exactly like admin-ui today. Under `data-appearance="marca-2026"` (on `<html>`: overlays render in a portal under `<body>`) they take the brand through the `--omk-overlay-*` tokens, and layering through the `--omk-z-*` scale (`z-modal`, `z-popover`, `z-tooltip`...).
 
@@ -213,7 +219,13 @@ By default they look exactly like admin-ui today. Under `data-appearance="marca-
 | A form or content in a modal, with scroll, a sticky header and footer | `Dialog` | Radix: focus trap, Escape, `aria-labelledby` from `DialogTitle`, portal |
 | "Are you sure?" that must be answered (no click-outside close) | `AlertDialog` | `role="alertdialog"`, focus starts on Cancel |
 | A panel that slides from an edge | `Sheet` (`side`) | Same Radix dialog docked to an edge |
-| Existing apps of the kit that already use them | `Modal`, `SidePanel` | Not removed and not changed; their API is controlled (`open`/`onClose`) and they have no focus trap |
+| Content that opens next to a trigger (filters, a small form, a date picker) | `Popover` | Radix: focus moves inside, Escape closes, collision-aware placement |
+| A list of actions (row "⋯" menu, user menu) | `DropdownMenu` | `role="menu"`, arrow keys, typeahead, checkbox/radio items, submenus. The kit's `Dropdown` is a plain open/close panel |
+| The same actions on right click | `ContextMenu` | Same item components as `DropdownMenu` |
+| A short label for an icon or truncated text | `Tooltip` (inside one `TooltipProvider`) | `role="tooltip"`, `aria-describedby`, opens on focus too |
+| A preview that appears on hover (profile, link) | `HoverCard` | Hover and keyboard focus; do not put anything essential in it |
+| Search and run a command, or a filterable list | `Command` / `CommandDialog` | cmdk: filtering, keyboard selection, `role="listbox"` |
+| Existing apps of the kit that already use them | `Modal`, `Dropdown`, `SidePanel`, `Toast` | Not removed and not changed. `Modal` and `SidePanel` are controlled (`open`/`onClose`) and have no focus trap; `Dropdown` is a simple panel; `Toast` has no Radix equivalent here |
 
 `Modal`, `Dropdown`, `SidePanel` and `Toast` stay as they are. The new overlays are an addition for apps that follow the shadcn API (admin-ui); new screens in other apps can use either, but prefer the Radix ones for anything modal because of the focus handling.
 
