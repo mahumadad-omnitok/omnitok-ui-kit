@@ -10,6 +10,8 @@ export const actual: Record<string, string>;
 export const marca2026: Record<string, string>;
 export const overlayActual: Record<string, string>;
 export const overlayMarca2026: Record<string, string>;
+export const controlActual: Record<string, string>;
+export const controlMarca2026: Record<string, string>;
 export const overlayLayout: Record<string, string>;
 export const zIndexScale: Record<'sticky' | 'overlay' | 'modal' | 'dropdown' | 'popover' | 'toast' | 'tooltip', number>;
 export const fonts: Record<'actual' | 'marca-2026', string>;

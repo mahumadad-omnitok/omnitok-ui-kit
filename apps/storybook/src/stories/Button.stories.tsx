@@ -1,7 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import React from 'react';
 import { Button } from '@omnitok/ui';
-import { Plus, Trash2, Send, Check, Info } from 'lucide-react';
+import { Plus, Trash2, Send, Check, Info, X } from 'lucide-react';
+import { withAppearance } from './helpers/appearance';
 
 const meta: Meta<typeof Button> = {
   title: 'Components/Button',
@@ -24,11 +25,12 @@ const meta: Meta<typeof Button> = {
         'rose',
         'teal',
         'outline',
+        'outline-neutral',
       ],
     },
     size: {
       control: 'select',
-      options: ['xs', 'sm', 'md', 'lg'],
+      options: ['xs', 'sm', 'md', 'lg', 'icon-xs'],
     },
     ghost: {
       control: 'boolean',
@@ -60,6 +62,7 @@ export const Especiales: Story = {
     <div className="flex flex-wrap gap-4">
       <Button variant="neutral" ghost>Ghost</Button>
       <Button variant="outline">Outline</Button>
+      <Button variant="outline-neutral">Outline neutral</Button>
     </div>
   ),
 };
@@ -252,6 +255,78 @@ export const Sizes: Story = {
         <Button size="lg" loading>
           Large
         </Button>
+      </div>
+    </div>
+  ),
+};
+
+const OutlineNeutralStates = () => (
+  <div className="flex flex-wrap items-center gap-4">
+    <Button variant="outline-neutral" size="sm">Cancelar</Button>
+    <Button variant="outline-neutral" size="sm" leftIcon={<Plus size={14} />}>Con icono</Button>
+    <Button variant="outline-neutral" size="sm" loading>Cargando</Button>
+    <Button variant="outline-neutral" size="sm" disabled>Deshabilitado</Button>
+  </div>
+);
+
+/**
+ * Botón secundario de borde gris neutro (el `border-neutral-400 bg-white` de admin-ui).
+ * No reemplaza a `outline`, que es de borde primary de 2 px y se rellena al hover.
+ * Usa los tokens `control-*` (`--omk-control-border`, `-surface`, `-surface-foreground`,
+ * `-hover`), así que cambia con `data-appearance`. Para la altura táctil de 44 px
+ * de admin-ui agrega `className="min-h-11"`.
+ */
+export const OutlineNeutral: Story = {
+  render: () => <OutlineNeutralStates />,
+};
+
+export const OutlineNeutralMarca2026: Story = {
+  name: 'Outline neutral · Marca 2026',
+  render: () => <OutlineNeutralStates />,
+  decorators: [withAppearance('marca-2026')],
+  parameters: { docs: { story: { inline: false, iframeHeight: 120 } } },
+};
+
+const Chip = ({ children, label }: { children: React.ReactNode; label: string }) => (
+  <span className="inline-flex items-center gap-1 rounded-full bg-neutral-100 px-3 py-1 text-sm text-neutral-800">
+    {children}
+    <Button size="icon-xs" variant="neutral" ghost aria-label={label}>
+      <X />
+    </Button>
+  </span>
+);
+
+/**
+ * Tamaño `icon-xs`: la X chica que quita una etiqueta o limpia un buscador.
+ * La caja es de 16 px con un icono de 12 px (el `svg` interno se fija en `size-3`),
+ * y el área táctil se extiende a 32 px con un pseudo-elemento, sin agrandar el chip.
+ *
+ * **`aria-label` es obligatorio**: el botón no tiene texto, así que sin él un lector de
+ * pantalla anuncia solo "botón". Que diga qué quita ("Quitar etiqueta Zapatos"), no "X".
+ *
+ * El tamaño fija `position: relative` (ancla el área táctil). Para posicionarlo con `absolute`,
+ * envuélvelo en un elemento, como en el buscador de abajo.
+ */
+export const IconXs: Story = {
+  name: 'Size icon-xs',
+  render: () => (
+    <div className="flex flex-col items-start gap-6">
+      <div className="flex flex-wrap items-center gap-2">
+        <Chip label="Quitar etiqueta Zapatos">Zapatos</Chip>
+        <Chip label="Quitar etiqueta Verano">Verano</Chip>
+      </div>
+      <div className="relative w-64">
+        <input
+          aria-label="Buscar"
+          defaultValue="zapatillas"
+          className="h-10 w-full rounded-md border border-neutral-300 pl-3 pr-9 text-sm"
+        />
+        {/* icon-xs ya es position: relative (ancla su área táctil): para posicionarlo, envuélvelo */}
+        <span className="absolute right-3 top-3 flex">
+          <Button size="icon-xs" variant="neutral" ghost aria-label="Limpiar búsqueda">
+            <X />
+          </Button>
+        </span>
       </div>
     </div>
   ),

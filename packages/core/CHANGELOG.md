@@ -2,6 +2,26 @@
 
 Versions before 0.3.0: see `git log`.
 
+## 0.5.0
+
+Two additions to `Button` so admin-ui can drop its raw `<button>` elements (OKN-1170). Nothing that existed changes: the compiled CSS keeps every previous rule, and the default appearance is what admin-ui renders today.
+
+### Added
+- `Button` variant `outline-neutral`: secondary button with a 1px grey border, white surface and a light hover (`bg-control-surface text-control-surface-foreground border border-control-border hover:bg-control-hover focus:ring-primary`). It is **not** `outline` (2px primary border that fills with primary on hover), which is unchanged. The name pairs with `outline` and says how it differs; `neutral` was taken by the filled grey button. Works with `loading`, `disabled`, `fullWidth` and the sizes. Use `size="sm"` plus `className="min-h-11"` for admin-ui's `min-h-11 rounded-md border ... px-3 text-sm` buttons.
+- `Button` size `icon-xs`, for the small X that removes or clears something inside a chip or a search box: a 16px box (`h-4 w-4 p-0 shrink-0`) with a 12px icon (`[&_svg]:size-3`) and a 32px touch area made with a `before:` pseudo-element (`before:absolute before:-inset-2`), so the chip does not grow. The spinner is 12px. It has no text: **`aria-label` is required** (documented in Storybook). The size sets `position: relative` to anchor the touch area; to place it with `absolute`, wrap it in an element.
+- Control tokens (`--omk-control-*`, "r g b" channels), used by `outline-neutral`: `surface`, `surface-foreground`, `border`, `hover`. Default = admin-ui's classes: white, `#111827` (its `--foreground`), neutral-400 `#A3A3A3`, neutral-50 `#FAFAFA`. Marca 2026: white, navy text, navy-70 border `#65638D`, ice hover. Tailwind preset: `bg-control-surface`, `text-control-surface-foreground`, `border-control-border`, `bg-control-hover`.
+- Storybook: Button stories for `outline-neutral` (both appearances) and `icon-xs` (chips and search box), and the new contrast pairs in Design System/Contraste.
+- Tests: `tests/button.test.tsx` (there was none for `Button`): classes, focus ring, disabled/loading, compiled CSS of the tokens in both appearances, contrast, touch area of `icon-xs`, and the existing sizes unchanged.
+
+### Requires a decision (design)
+- **The default `outline-neutral` border is neutral-400 (2.52:1 on white), below the 3:1 that WCAG 1.4.11 asks of a control edge.** It is kept so moving admin-ui's buttons changes nothing. Marca 2026 already uses a border that passes (navy-70, 5.64:1 on white, 4.99:1 on ice). Darkening the default (e.g. neutral-500, 4.74:1) is a one-token change in `controlActual`, listed in the contrast page as an exception.
+- **`outline-neutral` hover is neutral-50** (admin-ui's `hover:bg-neutral-50`), lighter than the overlay hover (`#F3F4F6`) used by the menus.
+
+### Migration (admin-ui)
+- Replace the raw `<button className="min-h-11 rounded-md border border-neutral-400 bg-white px-3 text-sm font-semibold ...">` with `<Button variant="outline-neutral" size="sm" className="min-h-11">`. The kit's base adds `font-medium` and `focus:ring-offset-2`; pass `className="font-semibold"` if the weight matters. A different text colour (`text-primary`) goes in `className` too: the kit does not merge conflicting classes, so check the result in the compiled CSS order.
+- Replace the chip/search X buttons with `<Button size="icon-xs" variant="neutral" ghost aria-label="..."><X /></Button>` (the SVG is sized by the button).
+- Update `@omnitok/ui` to ≥ 0.5.0 and keep the preset: the new colours are registered there.
+
 ## 0.4.0
 
 Overlays moved from admin-ui's local shadcn files to the kit, with the same API. **The default appearance is what admin-ui renders today.** Nothing that existed changes: the compiled CSS keeps every previous rule.

@@ -214,6 +214,31 @@ export const overlayMarca2026 = {
   'overlay-tint-to': brandScale['purple-10'],
 };
 
+// ---------------------------------------------------------------------------
+// Controls (Button "outline-neutral": secondary buttons with a grey border)
+// ---------------------------------------------------------------------------
+
+/**
+ * "Actual": what admin-ui's secondary buttons render today
+ * (`border-neutral-400 bg-white text-foreground hover:bg-neutral-50`). Do not
+ * edit without a major decision. neutral-400 is only 2.52:1 on white, below the
+ * 3:1 that WCAG 1.4.11 asks of a border that is the only edge of a control; it is
+ * kept so moving the buttons to the kit changes nothing, and marca-2026 fixes it.
+ */
+export const controlActual = {
+  'control-surface': '#FFFFFF',
+  'control-surface-foreground': '#111827',
+  'control-border': '#A3A3A3',
+  'control-hover': '#FAFAFA',
+};
+
+/** Controls in marca-2026: navy text, ice hover, navy-70 border (5.64:1 on white, 4.99:1 on ice). */
+export const controlMarca2026 = {
+  'control-surface-foreground': brandScale.navy,
+  'control-border': brandScale['navy-70'],
+  'control-hover': brandScale.ice,
+};
+
 /**
  * Overlay radii and paddings (same in every appearance). One token per kind of
  * overlay, each with the value its admin-ui component has today: Dialog is
@@ -275,6 +300,7 @@ export const appearanceRules = () => {
     ':root': {
       ...channelVars(actual),
       ...channelVars(overlayActual),
+      ...channelVars(controlActual),
       ...overlayLayout,
       ...Object.fromEntries(Object.entries(zIndexScale).map(([k, v]) => [`--omk-z-${k}`, String(v)])),
       ...brand,
@@ -285,6 +311,7 @@ export const appearanceRules = () => {
     [`:root${selector}, ${selector}`]: {
       ...channelVars(marca2026),
       ...channelVars(overlayMarca2026),
+      ...channelVars(controlMarca2026),
       ...legacy,
       '--omk-font-sans': fonts['marca-2026'],
     },
@@ -321,6 +348,8 @@ export const contrastPairs = [
   { appearance: 'marca-2026', use: 'Foco (ring índigo) sobre blanco', fg: brandScale.indigo, bg: WHITE, min: LARGE, ok: true },
   { appearance: 'marca-2026', use: 'Foco (ring índigo) sobre hielo', fg: brandScale.indigo, bg: brandBase.ice, min: LARGE, ok: true },
   { appearance: 'marca-2026', use: 'Ítem activo del sidebar: blanco sobre magenta, solo label ≥ 18,7 px bold', fg: WHITE, bg: brandBase.magenta, min: LARGE, ok: true },
+  { appearance: 'marca-2026', use: 'Botón outline-neutral: borde (control-border) sobre blanco', fg: controlMarca2026['control-border'], bg: WHITE, min: LARGE, ok: true },
+  { appearance: 'marca-2026', use: 'Botón outline-neutral: borde (control-border) sobre hielo', fg: controlMarca2026['control-border'], bg: brandBase.ice, min: LARGE, ok: true },
   // --- Excepciones documentadas: no son tokens de texto --------------------
   { appearance: 'marca-2026', use: 'EXCEPCIÓN · Texto blanco normal sobre magenta (#FF177B)', fg: WHITE, bg: brandBase.magenta, min: AA, ok: false, note: 'El manual lo prohíbe en tamaño normal. Usar magenta-fill o un label ≥ 18,7 px bold.' },
   { appearance: 'marca-2026', use: 'EXCEPCIÓN · Texto magenta sobre blanco', fg: brandBase.magenta, bg: WHITE, min: AA, ok: false, note: 'Magenta solo como acento o estado activo; nunca texto de cuerpo.' },
@@ -329,5 +358,6 @@ export const contrastPairs = [
   { appearance: 'marca-2026', use: 'SUPERADO · Celeste de texto del manual #1F87B5 sobre hielo', fg: '#1F87B5', bg: brandBase.ice, min: AA, ok: false, note: 'No llega a AA; reemplazado por celeste-text (#1A75A0).' },
   // --- Actual (default) ----------------------------------------------------
   { appearance: 'actual', use: 'Botón principal: texto blanco sobre primary', fg: WHITE, bg: actual['color-primary'], min: AA, ok: true },
+  { appearance: 'actual', use: 'EXCEPCIÓN · Botón outline-neutral: borde neutral-400 sobre blanco', fg: controlActual['control-border'], bg: WHITE, min: LARGE, ok: false, note: 'Es el borde que admin-ui usa hoy; no llega a 3:1 (1.4.11). Se conserva para no cambiar nada; marca-2026 lo corrige.' },
   { appearance: 'actual', use: 'Sidebar: texto blanco sobre sidebar', fg: WHITE, bg: actual['color-sidebar'], min: AA, ok: true },
 ];

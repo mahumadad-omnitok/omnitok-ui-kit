@@ -12,13 +12,19 @@ export type ButtonVariant =
   | 'violet'
   | 'rose'
   | 'teal'
-  | 'outline';
-export type ButtonSize = 'xs' | 'sm' | 'md' | 'lg';
+  | 'outline'
+  | 'outline-neutral';
+export type ButtonSize = 'xs' | 'sm' | 'md' | 'lg' | 'icon-xs';
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   /** Visual style variant */
   variant?: ButtonVariant;
-  /** Button size */
+  /**
+   * Button size. `icon-xs` is for the small X that removes or clears something inside
+   * a chip or a search box: a 16px square for a 12px icon whose touch area is
+   * extended to 32px without growing the chip. It has no text, so **`aria-label`
+   * is required** (e.g. `aria-label="Quitar etiqueta"`).
+   */
   size?: ButtonSize;
   /** Show loading spinner */
   loading?: boolean;
@@ -47,6 +53,10 @@ const variantStyles: Record<ButtonVariant, string> = {
   teal: 'bg-teal text-white hover:bg-teal-dark active:bg-teal-dark focus:ring-teal',
   outline:
     'bg-transparent border-2 border-primary text-primary hover:bg-primary hover:text-white focus:ring-primary',
+  // Secondary button with a neutral border (admin-ui's grey-bordered buttons). Not the
+  // outline above: 1px border, white surface, hover tints the surface instead of filling it.
+  'outline-neutral':
+    'bg-control-surface text-control-surface-foreground border border-control-border hover:bg-control-hover focus:ring-primary',
 };
 
 const ghostStyles: Partial<Record<ButtonVariant, string>> = {
@@ -67,6 +77,9 @@ const sizeStyles: Record<ButtonSize, string> = {
   sm: 'px-3 py-1.5 text-sm gap-1.5',
   md: 'px-4 py-2 text-base gap-2',
   lg: 'px-6 py-3 text-lg gap-2.5',
+  // 16px box, 12px icon; the before: layer is the touch area (16 + 2 x 8 = 32px)
+  'icon-xs':
+    "relative h-4 w-4 shrink-0 p-0 text-xs [&_svg]:size-3 before:absolute before:-inset-2 before:content-['']",
 };
 
 const loaderSize: Record<ButtonSize, number> = {
@@ -74,6 +87,7 @@ const loaderSize: Record<ButtonSize, number> = {
   sm: 14,
   md: 16,
   lg: 20,
+  'icon-xs': 12,
 };
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
