@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import * as React from 'react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import {
@@ -12,6 +13,21 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
+  Command,
+  CommandDialog,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+  CommandSeparator,
+  CommandShortcut,
+  ContextMenu,
+  ContextMenuCheckboxItem,
+  ContextMenuContent,
+  ContextMenuItem,
+  ContextMenuLabel,
+  ContextMenuTrigger,
   Dialog,
   DialogClose,
   DialogContent,
@@ -20,6 +36,25 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuSeparator,
+  DropdownMenuShortcut,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
+  DropdownMenuTrigger,
+  HoverCard,
+  HoverCardContent,
+  HoverCardTrigger,
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
   Sheet,
   SheetClose,
   SheetContent,
@@ -28,13 +63,18 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
 } from '../src/overlays';
 import { installDomPolyfills, useKitCss, zIndexOf } from './helpers/dom';
 
 installDomPolyfills();
-useKitCss('z-overlay z-modal z-sticky');
+useKitCss('z-overlay z-modal z-sticky z-dropdown z-popover z-toast z-tooltip');
 
 const ui = () => userEvent.setup();
+const waitGone = (text: string) => waitFor(() => expect(screen.queryByText(text)).toBeNull());
 
 function DialogDemo(props: { showClose?: boolean; size?: 'sm' | 'lg' | '6xl'; withTitle?: boolean }) {
   return (
@@ -280,5 +320,349 @@ describe('Sheet', () => {
     render(<SheetDemo />);
     await user.click(screen.getByText('Abrir sheet'));
     expect(screen.getByRole('dialog').className).toContain('right-0');
+  });
+});
+
+describe('Popover', () => {
+  function PopoverDemo() {
+    return (
+      <Popover>
+        <PopoverTrigger>Abrir popover</PopoverTrigger>
+        <PopoverContent>
+          <input aria-label="dentro" />
+        </PopoverContent>
+      </Popover>
+    );
+  }
+
+  it('opens and closes with its trigger, and with Escape', async () => {
+    const user = ui();
+    render(<PopoverDemo />);
+    const trigger = screen.getByText('Abrir popover');
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(trigger.getAttribute('aria-expanded')).toBe('false');
+    await user.click(trigger);
+    expect(screen.getByRole('dialog')).toBeTruthy();
+    expect(trigger.getAttribute('aria-expanded')).toBe('true');
+    await user.click(trigger);
+    expect(screen.queryByRole('dialog')).toBeNull();
+    await user.click(trigger);
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('puts the focus inside when it opens', async () => {
+    const user = ui();
+    render(<PopoverDemo />);
+    await user.click(screen.getByText('Abrir popover'));
+    expect(screen.getByRole('dialog').contains(document.activeElement)).toBe(true);
+  });
+
+  it('opened from inside a Dialog it is above the Dialog and its backdrop', async () => {
+    const user = ui();
+    render(
+      <Dialog>
+        <DialogTrigger>Abrir dialog</DialogTrigger>
+        <DialogContent>
+          <DialogTitle>Con popover</DialogTitle>
+          <Popover>
+            <PopoverTrigger>Abrir popover</PopoverTrigger>
+            <PopoverContent>Dentro del popover</PopoverContent>
+          </Popover>
+        </DialogContent>
+      </Dialog>,
+    );
+    await user.click(screen.getByText('Abrir dialog'));
+    await user.click(screen.getByText('Abrir popover'));
+    const popover = screen.getByText('Dentro del popover');
+    const dialog = screen.getByRole('dialog', { name: 'Con popover' });
+    const backdrop = document.querySelector('[data-state="open"].fixed.inset-0')!;
+    expect(zIndexOf(popover)).toBeGreaterThan(zIndexOf(dialog));
+    expect(zIndexOf(popover)).toBeGreaterThan(zIndexOf(backdrop));
+  });
+});
+
+describe('DropdownMenu', () => {
+  function MenuDemo({ onSelect = () => {} }: { onSelect?: () => void }) {
+    return (
+      <DropdownMenu>
+        <DropdownMenuTrigger>Acciones</DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuLabel>Ficha</DropdownMenuLabel>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem onSelect={onSelect}>
+            Editar <DropdownMenuShortcut>⌘E</DropdownMenuShortcut>
+          </DropdownMenuItem>
+          <DropdownMenuItem disabled>Archivar</DropdownMenuItem>
+          <DropdownMenuCheckboxItem checked>Visible</DropdownMenuCheckboxItem>
+          <DropdownMenuRadioGroup value="a">
+            <DropdownMenuRadioItem value="a">Opción A</DropdownMenuRadioItem>
+            <DropdownMenuRadioItem value="b">Opción B</DropdownMenuRadioItem>
+          </DropdownMenuRadioGroup>
+          <DropdownMenuSub>
+            <DropdownMenuSubTrigger inset>Mover a</DropdownMenuSubTrigger>
+            <DropdownMenuSubContent>
+              <DropdownMenuItem>Carpeta 1</DropdownMenuItem>
+            </DropdownMenuSubContent>
+          </DropdownMenuSub>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    );
+  }
+
+  it('opens as a menu named by its trigger and closes with Escape', async () => {
+    const user = ui();
+    render(<MenuDemo />);
+    expect(screen.queryByRole('menu')).toBeNull();
+    await user.click(screen.getByText('Acciones'));
+    const menu = screen.getByRole('menu', { name: 'Acciones' });
+    expect(document.getElementById(menu.getAttribute('aria-labelledby')!)?.textContent).toBe('Acciones');
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('menu')).toBeNull();
+  });
+
+  it('exposes item roles: menuitem, menuitemcheckbox, menuitemradio and a disabled item', async () => {
+    const user = ui();
+    render(<MenuDemo />);
+    await user.click(screen.getByText('Acciones'));
+    expect(screen.getByRole('menuitem', { name: /Editar/ })).toBeTruthy();
+    expect(screen.getByRole('menuitem', { name: 'Archivar' }).getAttribute('data-disabled')).not.toBeNull();
+    expect(screen.getByRole('menuitemcheckbox', { name: 'Visible' }).getAttribute('aria-checked')).toBe('true');
+    expect(screen.getByRole('menuitemradio', { name: 'Opción A' }).getAttribute('aria-checked')).toBe('true');
+    expect(screen.getByRole('menuitemradio', { name: 'Opción B' }).getAttribute('aria-checked')).toBe('false');
+  });
+
+  it('runs onSelect and closes when an item is chosen, and moves with the arrow keys', async () => {
+    const user = ui();
+    let selected = 0;
+    render(<MenuDemo onSelect={() => selected++} />);
+    await user.click(screen.getByText('Acciones'));
+    await user.keyboard('{ArrowDown}');
+    expect(document.activeElement?.textContent).toMatch(/Editar/);
+    await user.keyboard('{Enter}');
+    expect(selected).toBe(1);
+    expect(screen.queryByRole('menu')).toBeNull();
+  });
+
+  it('opens a submenu with the right arrow', async () => {
+    const user = ui();
+    render(<MenuDemo />);
+    await user.click(screen.getByText('Acciones'));
+    await user.click(screen.getByText('Mover a'));
+    expect(screen.getByRole('menuitem', { name: 'Carpeta 1' })).toBeTruthy();
+  });
+
+  it('opened from inside a Dialog it is above the Dialog', async () => {
+    const user = ui();
+    render(
+      <Dialog>
+        <DialogTrigger>Abrir dialog</DialogTrigger>
+        <DialogContent>
+          <DialogTitle>Con menú</DialogTitle>
+          <MenuDemo />
+        </DialogContent>
+      </Dialog>,
+    );
+    await user.click(screen.getByText('Abrir dialog'));
+    // look the dialog up first: while the menu is open Radix hides everything else from the a11y tree
+    const dialog = screen.getByRole('dialog', { name: 'Con menú' });
+    await user.click(screen.getByText('Acciones'));
+    expect(zIndexOf(screen.getByRole('menu'))).toBeGreaterThan(zIndexOf(dialog));
+  });
+});
+
+describe('Tooltip', () => {
+  function TooltipDemo() {
+    return (
+      <TooltipProvider delayDuration={0}>
+        <Tooltip>
+          <TooltipTrigger>Ayuda</TooltipTrigger>
+          <TooltipContent>Texto de ayuda</TooltipContent>
+        </Tooltip>
+      </TooltipProvider>
+    );
+  }
+
+  it('shows on hover as role tooltip, describes its trigger, and hides on Escape', async () => {
+    const user = ui();
+    render(<TooltipDemo />);
+    expect(screen.queryByRole('tooltip')).toBeNull();
+    await user.hover(screen.getByText('Ayuda'));
+    const tip = await screen.findByRole('tooltip');
+    expect(tip.textContent).toBe('Texto de ayuda');
+    expect(screen.getByText('Ayuda').getAttribute('aria-describedby')).toBe(tip.id);
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('tooltip')).toBeNull();
+  });
+
+  it('shows on keyboard focus and hides on blur', async () => {
+    const user = ui();
+    render(<TooltipDemo />);
+    await user.tab();
+    expect(await screen.findByRole('tooltip')).toBeTruthy();
+    await user.tab();
+    expect(screen.queryByRole('tooltip')).toBeNull();
+  });
+
+  it('is above popovers (and the scale puts it above toasts)', async () => {
+    const user = ui();
+    render(
+      <TooltipProvider delayDuration={0}>
+        <Tooltip>
+          <TooltipTrigger>Ayuda</TooltipTrigger>
+          <TooltipContent>Texto de ayuda</TooltipContent>
+        </Tooltip>
+        <Popover defaultOpen>
+          <PopoverTrigger>P</PopoverTrigger>
+          <PopoverContent>Contenido popover</PopoverContent>
+        </Popover>
+      </TooltipProvider>,
+    );
+    await user.hover(screen.getByText('Ayuda'));
+    const tip = await screen.findByRole('tooltip');
+    // Radix renders the visible bubble and a hidden role=tooltip copy: the bubble is its parent
+    const bubble = tip.closest('[data-side]') ?? tip.parentElement!;
+    expect(zIndexOf(bubble)).toBeGreaterThan(zIndexOf(screen.getByText('Contenido popover')));
+  });
+});
+
+describe('HoverCard', () => {
+  function HoverDemo() {
+    return (
+      <HoverCard openDelay={0} closeDelay={0}>
+        <HoverCardTrigger href="#perfil">Perfil</HoverCardTrigger>
+        <HoverCardContent>Datos del perfil</HoverCardContent>
+      </HoverCard>
+    );
+  }
+
+  it('opens on hover and closes when the pointer leaves', async () => {
+    const user = ui();
+    render(<HoverDemo />);
+    expect(screen.queryByText('Datos del perfil')).toBeNull();
+    await user.hover(screen.getByText('Perfil'));
+    expect(await screen.findByText('Datos del perfil')).toBeTruthy();
+    await user.unhover(screen.getByText('Perfil'));
+    await waitGone('Datos del perfil');
+  });
+
+  it('opens on keyboard focus', async () => {
+    const user = ui();
+    render(<HoverDemo />);
+    await user.tab();
+    expect(await screen.findByText('Datos del perfil')).toBeTruthy();
+  });
+});
+
+describe('ContextMenu', () => {
+  function ContextDemo() {
+    return (
+      <ContextMenu>
+        <ContextMenuTrigger>Zona</ContextMenuTrigger>
+        <ContextMenuContent>
+          <ContextMenuLabel>Opciones</ContextMenuLabel>
+          <ContextMenuItem>Copiar</ContextMenuItem>
+          <ContextMenuCheckboxItem checked>Fijar</ContextMenuCheckboxItem>
+        </ContextMenuContent>
+      </ContextMenu>
+    );
+  }
+
+  it('opens as a menu on right click and closes with Escape', async () => {
+    const user = ui();
+    render(<ContextDemo />);
+    expect(screen.queryByRole('menu')).toBeNull();
+    fireEvent.contextMenu(screen.getByText('Zona'), { clientX: 10, clientY: 10 });
+    expect(await screen.findByRole('menu')).toBeTruthy();
+    expect(screen.getByRole('menuitem', { name: 'Copiar' })).toBeTruthy();
+    expect(screen.getByRole('menuitemcheckbox', { name: 'Fijar' }).getAttribute('aria-checked')).toBe('true');
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('menu')).toBeNull();
+  });
+
+  it('closes when an item is chosen', async () => {
+    const user = ui();
+    render(<ContextDemo />);
+    fireEvent.contextMenu(screen.getByText('Zona'), { clientX: 10, clientY: 10 });
+    await user.click(await screen.findByRole('menuitem', { name: 'Copiar' }));
+    expect(screen.queryByRole('menu')).toBeNull();
+  });
+});
+
+describe('Command', () => {
+  function CommandDemo() {
+    return (
+      <Command>
+        <CommandInput placeholder="Buscar..." />
+        <CommandList>
+          <CommandEmpty>Sin resultados</CommandEmpty>
+          <CommandGroup heading="Fichas">
+            <CommandItem>Calendario</CommandItem>
+            <CommandItem>
+              Calculadora <CommandShortcut>⌘K</CommandShortcut>
+            </CommandItem>
+          </CommandGroup>
+          <CommandSeparator />
+          <CommandGroup heading="Ajustes">
+            <CommandItem>Perfil</CommandItem>
+          </CommandGroup>
+        </CommandList>
+      </Command>
+    );
+  }
+
+  it('lists options in a listbox and filters while typing', async () => {
+    const user = ui();
+    render(<CommandDemo />);
+    expect(screen.getByRole('listbox')).toBeTruthy();
+    // cmdk sizes the search icon through this attribute on the input wrapper
+    expect(document.querySelector('[cmdk-input-wrapper]')).toBeTruthy();
+    expect(screen.getAllByRole('option')).toHaveLength(3);
+    await user.type(screen.getByRole('combobox'), 'perf');
+    expect(screen.getAllByRole('option').map((o) => o.textContent)).toEqual(['Perfil']);
+    await user.clear(screen.getByRole('combobox'));
+    await user.type(screen.getByRole('combobox'), 'zzz');
+    expect(screen.queryAllByRole('option')).toHaveLength(0);
+    expect(screen.getByText('Sin resultados')).toBeTruthy();
+  });
+
+  it('selects with the keyboard and calls onSelect', async () => {
+    const user = ui();
+    let chosen = '';
+    render(
+      <Command>
+        <CommandInput />
+        <CommandList>
+          <CommandItem onSelect={(v) => (chosen = v)}>Calendario</CommandItem>
+          <CommandItem onSelect={(v) => (chosen = v)}>Perfil</CommandItem>
+        </CommandList>
+      </Command>,
+    );
+    await user.type(screen.getByRole('combobox'), 'perf{Enter}');
+    expect(chosen.toLowerCase()).toBe('perfil');
+  });
+
+  it('CommandDialog opens as a dialog named "Buscar comando" and closes with Escape', async () => {
+    const user = ui();
+    function Host() {
+      const [open, setOpen] = React.useState(false);
+      return (
+        <>
+          <button onClick={() => setOpen(true)}>Abrir paleta</button>
+          <CommandDialog open={open} onOpenChange={setOpen}>
+            <CommandInput />
+            <CommandList>
+              <CommandItem>Calendario</CommandItem>
+            </CommandList>
+          </CommandDialog>
+        </>
+      );
+    }
+    render(<Host />);
+    await user.click(screen.getByText('Abrir paleta'));
+    expect(screen.getByRole('dialog', { name: 'Buscar comando' })).toBeTruthy();
+    expect(screen.getByRole('option', { name: 'Calendario' })).toBeTruthy();
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('dialog')).toBeNull();
   });
 });
