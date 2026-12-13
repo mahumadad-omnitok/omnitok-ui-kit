@@ -207,3 +207,43 @@
     font-style: italic;
   }
 }
+
+/* Overlays (@omnitok/ui/overlays): scroll and height handling of Dialog.
+   Colours come from the --omk-overlay-* tokens, so they follow the appearance. */
+@layer components {
+  .omk-modal-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--omk-overlay-scroll) / 0.5) transparent;
+  }
+
+  .omk-modal-scroll::-webkit-scrollbar {
+    @apply w-1.5;
+  }
+
+  .omk-modal-scroll::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  .omk-modal-scroll::-webkit-scrollbar-thumb {
+    @apply bg-overlay-scroll-thumb/60 rounded-full hover:bg-overlay-scroll/80 transition-colors duration-200;
+  }
+
+  /* Responsive modal heights */
+  @media (max-height: 600px) {
+    .omk-modal-responsive {
+      @apply max-h-[98vh];
+    }
+  }
+
+  @media (min-height: 601px) and (max-height: 800px) {
+    .omk-modal-responsive {
+      @apply max-h-[92vh];
+    }
+  }
+
+  @media (min-height: 801px) {
+    .omk-modal-responsive {
+      @apply max-h-[85vh];
+    }
+  }
+}

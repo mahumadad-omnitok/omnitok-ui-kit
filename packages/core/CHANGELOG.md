@@ -2,6 +2,26 @@
 
 Versions before 0.3.0: see `git log`.
 
+## 0.4.0 (in progress)
+
+Overlays moved from admin-ui's local shadcn files to the kit, with the same API. **The default appearance is what admin-ui renders today.** Nothing that existed changes: the compiled CSS keeps every previous rule.
+
+### Added
+- `@omnitok/ui/overlays` entry point: `Dialog`, `AlertDialog` and `Sheet` (same exports and props as admin-ui's `ui/dialog.tsx`, `ui/alert-dialog.tsx`, `ui/sheet.tsx`). They stay out of the main entry so apps that do not use them do not need Radix.
+- Overlay tokens (`--omk-overlay-*`, "r g b" channels like the rest), default = admin-ui's values: `surface`, `surface-foreground`, `border`, `muted`, `muted-foreground`, `hover`, `hover-foreground`, `background`, `ring`, `backdrop`, and the Dialog glass look (`glass`, `divider`, `title-from/to`, `text-secondary`, `tint-from/to`, `scroll`, `scroll-thumb`). Marca 2026 overrides the brand ones (navy text, ice hover, indigo ring, navy backdrop).
+- Radius and padding tokens: `--omk-overlay-radius-{modal,alert,popup,item,control}` (1rem, 0.5rem, calc(0.5rem - 2px), calc(0.5rem - 4px), 0.5rem), `--omk-overlay-padding` (1.5rem), `--omk-overlay-padding-compact` (1rem).
+- Z-index scale `--omk-z-{sticky,overlay,modal,dropdown,popover,toast,tooltip}` = 10, 50, 50, 60, 60, 70, 80. admin-ui uses z-50 for everything and relies on portal order; now a popover or menu opened inside a modal is above it.
+- Tailwind preset: `overlay-*` colours (`bg-overlay-surface`, `text-overlay-surface-foreground`...), `rounded-overlay-*`, `p-overlay`/`p-overlay-compact`, `z-sticky|overlay|modal|dropdown|popover|toast|tooltip`, and the `tailwindcss-animate` plugin.
+- Storybook: Components/Overlays/{Dialog,AlertDialog,Sheet}, each in both appearances.
+- Dependencies: `class-variance-authority`, `tailwind-merge`, `tailwindcss-animate`. Optional peer dependencies: `@radix-ui/react-dialog`, `@radix-ui/react-alert-dialog`.
+
+### Requires a decision (design)
+- **Dialog and AlertDialog have different radii** (`rounded-2xl` vs `rounded-lg`) and Dialog/AlertDialog/Sheet use `p-6` while popovers use `p-4`. They are separate tokens so the default look is kept; unifying them changes how one of them looks today. Pick one value per kind before merging them.
+- **Dialog's "Close" and Command's "Buscar comando"** (sr-only texts) are kept literally as in admin-ui (English and Spanish). Moving them to the kit's i18n would change what a screen reader says today.
+
+### Notes
+- `.modal-responsive` / `.modal-scroll` of admin-ui's `index.css` are `.omk-modal-responsive` / `.omk-modal-scroll` in the kit (internal to `Dialog`), so the app's own copies and the kit's do not collide.
+
 ## 0.3.0
 
 Tokens of the 2026 brand manual as CSS variables, with two appearances. **The default appearance is exactly the one of 0.2.11**: updating without doing anything changes no colour, font or size of any component.
