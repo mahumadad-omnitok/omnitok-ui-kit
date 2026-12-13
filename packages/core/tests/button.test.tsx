@@ -83,8 +83,8 @@ describe('Button variant "outline-neutral" (grey-bordered secondary button)', ()
       expect(declsOf(css, '.hover\\:bg-control-hover:hover')['background-color']).toContain('var(--omk-control-hover)');
     });
 
-    it('default appearance = what admin-ui renders today (neutral-400 border, white, foreground, neutral-50)', () => {
-      expect(tokenHex(css, '--omk-control-border')).toBe(colors.neutral[400].toUpperCase());
+    it('default appearance = what admin-ui renders today (white, foreground, neutral-50; border darkened to neutral-500)', () => {
+      expect(tokenHex(css, '--omk-control-border')).toBe(colors.neutral[500].toUpperCase());
       expect(tokenHex(css, '--omk-control-surface')).toBe(WHITE);
       expect(tokenHex(css, '--omk-control-surface-foreground')).toBe(colors.gray[900].toUpperCase());
       expect(tokenHex(css, '--omk-control-hover')).toBe(colors.neutral[50].toUpperCase());
@@ -107,10 +107,12 @@ describe('Button variant "outline-neutral" (grey-bordered secondary button)', ()
       expect(contrast(t('--omk-control-surface-foreground'), t('--omk-control-hover'))).toBeGreaterThanOrEqual(AA);
     });
 
-    it('marca-2026: the border is visible (3:1) on white and on ice', () => {
-      const border = tokenHex(css, '--omk-control-border', APPEARANCE);
-      expect(contrast(border, WHITE)).toBeGreaterThanOrEqual(NON_TEXT);
-      expect(contrast(border, ICE)).toBeGreaterThanOrEqual(NON_TEXT);
+    it.each([
+      ['actual', undefined, [WHITE]],
+      [APPEARANCE, APPEARANCE, [WHITE, ICE]],
+    ])('%s: the border is visible (3:1) on its backgrounds', (_n, appearance, backgrounds) => {
+      const border = tokenHex(css, '--omk-control-border', appearance);
+      for (const bg of backgrounds as string[]) expect(contrast(border, bg)).toBeGreaterThanOrEqual(NON_TEXT);
     });
   });
 });

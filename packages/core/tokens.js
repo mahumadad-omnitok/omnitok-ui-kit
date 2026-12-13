@@ -219,16 +219,15 @@ export const overlayMarca2026 = {
 // ---------------------------------------------------------------------------
 
 /**
- * "Actual": what admin-ui's secondary buttons render today
- * (`border-neutral-400 bg-white text-foreground hover:bg-neutral-50`). Do not
- * edit without a major decision. neutral-400 is only 2.52:1 on white, below the
- * 3:1 that WCAG 1.4.11 asks of a border that is the only edge of a control; it is
- * kept so moving the buttons to the kit changes nothing, and marca-2026 fixes it.
+ * "Actual": the look of admin-ui's secondary buttons (`bg-white text-foreground
+ * hover:bg-neutral-50`) with a darker border: neutral-500 (4.74:1 on white)
+ * instead of the neutral-400 admin-ui uses (2.52:1), so the edge passes the 3:1
+ * of WCAG 1.4.11. Do not edit without a major decision.
  */
 export const controlActual = {
   'control-surface': '#FFFFFF',
   'control-surface-foreground': '#111827',
-  'control-border': '#A3A3A3',
+  'control-border': '#737373',
   'control-hover': '#FAFAFA',
 };
 
@@ -358,6 +357,6 @@ export const contrastPairs = [
   { appearance: 'marca-2026', use: 'SUPERADO · Celeste de texto del manual #1F87B5 sobre hielo', fg: '#1F87B5', bg: brandBase.ice, min: AA, ok: false, note: 'No llega a AA; reemplazado por celeste-text (#1A75A0).' },
   // --- Actual (default) ----------------------------------------------------
   { appearance: 'actual', use: 'Botón principal: texto blanco sobre primary', fg: WHITE, bg: actual['color-primary'], min: AA, ok: true },
-  { appearance: 'actual', use: 'EXCEPCIÓN · Botón outline-neutral: borde neutral-400 sobre blanco', fg: controlActual['control-border'], bg: WHITE, min: LARGE, ok: false, note: 'Es el borde que admin-ui usa hoy; no llega a 3:1 (1.4.11). Se conserva para no cambiar nada; marca-2026 lo corrige.' },
+  { appearance: 'actual', use: 'Botón outline-neutral: borde (control-border) sobre blanco', fg: controlActual['control-border'], bg: WHITE, min: LARGE, ok: true },
   { appearance: 'actual', use: 'Sidebar: texto blanco sobre sidebar', fg: WHITE, bg: actual['color-sidebar'], min: AA, ok: true },
 ];
