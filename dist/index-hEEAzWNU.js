@@ -532,7 +532,12 @@ const Dc = {
   violet: "bg-violet text-white hover:bg-violet-dark active:bg-violet-dark focus:ring-violet",
   rose: "bg-rose text-white hover:bg-rose-dark active:bg-rose-dark focus:ring-rose",
   teal: "bg-teal text-white hover:bg-teal-dark active:bg-teal-dark focus:ring-teal",
-  outline: "bg-transparent border-2 border-primary text-primary hover:bg-primary hover:text-white focus:ring-primary"
+  outline: "bg-transparent border-2 border-primary text-primary hover:bg-primary hover:text-white focus:ring-primary",
+  // Secondary button with a neutral border (admin-ui's grey-bordered buttons). Not the
+  // outline above: 1px border, white surface, hover tints the surface instead of filling it.
+  "outline-neutral": "bg-control-surface text-control-surface-foreground border border-control-border hover:bg-control-hover focus:ring-primary",
+  // The X of a coloured chip: takes the chip's colour, fades on hover, brand focus ring
+  inherit: "bg-transparent text-inherit hover:opacity-70 focus:ring-primary"
 }, qr = {
   primary: "bg-transparent text-primary hover:bg-primary/10 active:bg-primary/20 focus:ring-primary",
   accent: "bg-transparent text-accent hover:bg-accent/10 active:bg-accent/20 focus:ring-accent",
@@ -547,12 +552,15 @@ const Dc = {
   xs: "px-2 py-0.5 text-xs gap-1",
   sm: "px-3 py-1.5 text-sm gap-1.5",
   md: "px-4 py-2 text-base gap-2",
-  lg: "px-6 py-3 text-lg gap-2.5"
+  lg: "px-6 py-3 text-lg gap-2.5",
+  // 16px round box, 12px icon. :where() keeps the icon size below any class on the svg
+  "icon-xs": "h-4 w-4 shrink-0 p-0 text-xs [:where(&)_svg]:size-3"
 }, Oc = {
   xs: 12,
   sm: 14,
   md: 16,
-  lg: 20
+  lg: 20,
+  "icon-xs": 12
 }, Lt = ae(
   ({
     variant: e = "primary",
@@ -575,7 +583,8 @@ const Dc = {
         disabled: p,
         className: S(
           // Base styles
-          "inline-flex items-center justify-center font-medium rounded-md",
+          "inline-flex items-center justify-center font-medium",
+          t === "icon-xs" ? "rounded-full" : "rounded-md",
           "transition-colors duration-200",
           "focus:outline-none focus:ring-2 focus:ring-offset-2",
           // Variant styles
@@ -591,7 +600,7 @@ const Dc = {
         ...u,
         children: [
           n ? /* @__PURE__ */ f(oc, { className: "animate-spin", size: Oc[t] }) : o,
-          d,
+          !(n && t === "icon-xs") && d,
           !n && i
         ]
       }
@@ -1674,9 +1683,9 @@ Uc.displayName = "Textarea";
 let fn = null;
 function Hc() {
   return fn || (fn = Promise.all([
-    import("./index-BjM9QVRt.js").then((e) => e.i),
+    import("./index-N9GSvc3M.js").then((e) => e.i),
     // prismjs core ships markup/css/clike/javascript — no grammars eagerly imported
-    import("./prism-DJGrwmvA.js").then((e) => e.p)
+    import("./prism-BfE6Ekpq.js").then((e) => e.p)
   ]).then(([e, t]) => ({
     Editor: e.default ?? e,
     Prism: t.default ?? t
@@ -13271,4 +13280,4 @@ export {
   jl as y,
   _v as z
 };
-//# sourceMappingURL=index-B14wxdPg.js.map
+//# sourceMappingURL=index-hEEAzWNU.js.map

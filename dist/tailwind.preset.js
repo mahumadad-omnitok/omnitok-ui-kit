@@ -121,6 +121,12 @@ export default {
         },
 
         // Overlays (Dialog, Popover, menus...): variables, they change with the appearance
+        // Controls: secondary buttons (Button "outline-neutral")
+        control: {
+          surface: { DEFAULT: color('control-surface'), foreground: color('control-surface-foreground') },
+          hover: color('control-hover'),
+          border: color('control-border'),
+        },
         overlay: {
           surface: { DEFAULT: color('overlay-surface'), foreground: color('overlay-surface-foreground') },
           muted: { DEFAULT: color('overlay-muted'), foreground: color('overlay-muted-foreground') },

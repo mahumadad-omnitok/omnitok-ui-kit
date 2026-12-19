@@ -95,7 +95,17 @@ export declare const Button: ForwardRefExoticComponent<ButtonProps & RefAttribut
 export declare interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
     /** Visual style variant */
     variant?: ButtonVariant;
-    /** Button size */
+    /**
+     * Button size. `icon-xs` is for the small X that removes or clears something inside
+     * a chip or a search box: a 16px round box for a 12px icon (override the icon with
+     * a class on the `svg`, e.g. `size-4`). It has no text, so **`aria-label` is
+     * required** (e.g. `aria-label="Quitar etiqueta"`). While `loading` it shows only
+     * the spinner. The 16px target meets WCAG 2.5.8 through the spacing exception: a
+     * 24px circle centred on it must not touch another target, so leave at least 4px
+     * to a neighbouring control and 8px to another `icon-xs`. There is no hidden
+     * touch area on purpose: it would add scroll to `overflow-auto` chip lists and
+     * steal clicks from neighbours.
+     */
     size?: ButtonSize;
     /** Show loading spinner */
     loading?: boolean;
@@ -111,9 +121,9 @@ export declare interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElem
     children: ReactNode;
 }
 
-export declare type ButtonSize = 'xs' | 'sm' | 'md' | 'lg';
+export declare type ButtonSize = 'xs' | 'sm' | 'md' | 'lg' | 'icon-xs';
 
-export declare type ButtonVariant = 'primary' | 'accent' | 'neutral' | 'accept' | 'danger' | 'info' | 'violet' | 'rose' | 'teal' | 'outline';
+export declare type ButtonVariant = 'primary' | 'accent' | 'neutral' | 'accept' | 'danger' | 'info' | 'violet' | 'rose' | 'teal' | 'outline' | 'outline-neutral' | 'inherit';
 
 export declare const Card: ForwardRefExoticComponent<CardProps & RefAttributes<HTMLDivElement>>;
 

@@ -1,4 +1,4 @@
-import { g as V, c as W } from "./index-B14wxdPg.js";
+import { g as V, c as W } from "./index-hEEAzWNU.js";
 function ee(S, P) {
   for (var i = 0; i < P.length; i++) {
     const g = P[i];
@@ -1180,4 +1180,4 @@ const te = /* @__PURE__ */ V(Y), ne = /* @__PURE__ */ ee({
 export {
   ne as p
 };
-//# sourceMappingURL=prism-DJGrwmvA.js.map
+//# sourceMappingURL=prism-BfE6Ekpq.js.map
