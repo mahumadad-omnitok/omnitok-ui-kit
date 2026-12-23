@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import React from 'react';
 import { LoginPage } from '@omnitok/ui';
+import { withAppearance } from './helpers/appearance';
 
 const meta: Meta<typeof LoginPage> = {
   title: 'Pages/LoginPage',
@@ -200,4 +201,27 @@ export const EnglishCentered: Story = {
       console.log('Login:', { email, password });
     },
   },
+};
+
+const marca2026Frame = { docs: { story: { inline: false, iframeHeight: 640 } } };
+
+export const GradientMarca2026: Story = {
+  ...Gradient,
+  name: 'Gradient · Marca 2026',
+  decorators: [withAppearance('marca-2026')],
+  parameters: marca2026Frame,
+};
+
+export const SplitMarca2026: Story = {
+  ...Split,
+  name: 'Split · Marca 2026',
+  decorators: [withAppearance('marca-2026')],
+  parameters: marca2026Frame,
+};
+
+export const CenteredMarca2026: Story = {
+  ...Centered,
+  name: 'Centered · Marca 2026',
+  decorators: [withAppearance('marca-2026')],
+  parameters: marca2026Frame,
 };
