@@ -2,6 +2,21 @@
 
 Versions before 0.3.0: see `git log`.
 
+## 0.5.1
+
+`LoginPage` follows Marca 2026: the CTA is `primary` and the titles use the display font. No props, texts, i18n or layout change.
+
+### Changed
+- `LoginPage` submit button uses `variant="primary"` instead of `accent`. `accent` is only for accents and the active state; the main action is `primary`. **In the default (`actual`) appearance the button goes from magenta `#FF177B` to `#4D4A9D`** (white text 7.55:1). In `marca-2026` it is indigo `#393689` (10.18:1) with a navy hover.
+- `LoginPage` titles (the `h1` of the form and the `h2` of the `split` hero) use `font-display` (Nunito, per the brand manual). The class is in the compiled CSS of every appearance; in `actual` the display font is already part of the tokens, but only `marca-2026` documents loading Nunito, so without it the browser falls back to Nunito Sans.
+- Storybook: `LoginPage` stories `Gradient`, `Split` and `Centered` in Marca 2026.
+- Tests: `tests/login-page.test.tsx` (there was none for `LoginPage`): the submit uses the `primary` classes of `Button` and none of `accent`, and both titles carry `font-display`.
+
+### Migration
+- Nothing to change in code. If an app relied on the magenta submit button in the default appearance, pass `className` to override it, or accept the new colour: it is the intended CTA colour.
+- Apps that render `LoginPage` in `marca-2026` must already load Nunito (see the README, «Appearances»); the title now depends on it.
+- Update `@omnitok/ui` to ≥ 0.5.1.
+
 ## 0.5.0
 
 Two additions to `Button` so admin-ui can drop its raw `<button>` elements (OKN-1170). Nothing that existed changes: the compiled CSS keeps every previous rule. `outline-neutral` renders what admin-ui renders today, except a darker border (see Added).

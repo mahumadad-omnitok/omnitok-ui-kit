@@ -80,7 +80,7 @@ export const LoginPage = forwardRef<HTMLDivElement, LoginPageProps>(
               <div className="hidden md:block">{logoWide || logo}</div>
             </div>
           )}
-          <h1 className="text-2xl font-bold text-neutral-900">{t('login.title')}</h1>
+          <h1 className="font-display text-2xl font-bold text-neutral-900">{t('login.title')}</h1>
           <p className="mt-2 text-neutral-500">{t('login.subtitle')}</p>
         </div>
 
@@ -159,7 +159,7 @@ export const LoginPage = forwardRef<HTMLDivElement, LoginPageProps>(
         </div>
 
         {/* Submit button */}
-        <Button type="submit" variant="accent" fullWidth loading={loading} className="py-3">
+        <Button type="submit" variant="primary" fullWidth loading={loading} className="py-3">
           {t('login.submit')}
         </Button>
 
@@ -179,7 +179,7 @@ export const LoginPage = forwardRef<HTMLDivElement, LoginPageProps>(
               )}
             </div>
             <div className="text-white">
-              <h2 className="text-4xl font-bold mb-4">{t('login.split.heroTitle')}</h2>
+              <h2 className="font-display text-4xl font-bold mb-4">{t('login.split.heroTitle')}</h2>
               <p className="text-white/80 text-lg">{t('login.split.heroDescription')}</p>
             </div>
             <div className="text-white/50 text-sm">
