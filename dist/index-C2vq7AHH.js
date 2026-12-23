@@ -1683,9 +1683,9 @@ Uc.displayName = "Textarea";
 let fn = null;
 function Hc() {
   return fn || (fn = Promise.all([
-    import("./index-N9GSvc3M.js").then((e) => e.i),
+    import("./index-4Cazs7Hb.js").then((e) => e.i),
     // prismjs core ships markup/css/clike/javascript — no grammars eagerly imported
-    import("./prism-BfE6Ekpq.js").then((e) => e.p)
+    import("./prism-ChrAHkeS.js").then((e) => e.p)
   ]).then(([e, t]) => ({
     Editor: e.default ?? e,
     Prism: t.default ?? t
@@ -3503,7 +3503,7 @@ const Ml = {
           /* @__PURE__ */ f("div", { className: "md:hidden", children: t }),
           /* @__PURE__ */ f("div", { className: "hidden md:block", children: n || t })
         ] }),
-        /* @__PURE__ */ f("h1", { className: "text-2xl font-bold text-neutral-900", children: x("login.title") }),
+        /* @__PURE__ */ f("h1", { className: "font-display text-2xl font-bold text-neutral-900", children: x("login.title") }),
         /* @__PURE__ */ f("p", { className: "mt-2 text-neutral-500", children: x("login.subtitle") })
       ] }),
       a && /* @__PURE__ */ f("div", { className: "p-3 rounded-lg bg-error/10 border border-error/20 text-error text-sm", children: a }),
@@ -3571,14 +3571,14 @@ const Ml = {
           }
         )
       ] }),
-      /* @__PURE__ */ f(Lt, { type: "submit", variant: "accent", fullWidth: !0, loading: i, className: "py-3", children: x("login.submit") }),
+      /* @__PURE__ */ f(Lt, { type: "submit", variant: "primary", fullWidth: !0, loading: i, className: "py-3", children: x("login.submit") }),
       u && /* @__PURE__ */ f("div", { className: "text-center", children: u })
     ] });
     return l === "split" ? /* @__PURE__ */ C("div", { ref: g, className: S("min-h-screen flex", p), ...m, children: [
       /* @__PURE__ */ C("div", { className: "hidden lg:flex lg:w-1/2 bg-gradient-to-br from-sidebar via-primary to-accent p-12 flex-col justify-between", children: [
         /* @__PURE__ */ f("div", { children: (r || n || t) && /* @__PURE__ */ f("div", { className: "mb-8", children: r || n || t }) }),
         /* @__PURE__ */ C("div", { className: "text-white", children: [
-          /* @__PURE__ */ f("h2", { className: "text-4xl font-bold mb-4", children: x("login.split.heroTitle") }),
+          /* @__PURE__ */ f("h2", { className: "font-display text-4xl font-bold mb-4", children: x("login.split.heroTitle") }),
           /* @__PURE__ */ f("p", { className: "text-white/80 text-lg", children: x("login.split.heroDescription") })
         ] }),
         /* @__PURE__ */ f("div", { className: "text-white/50 text-sm", children: x("login.split.copyright", { year: (/* @__PURE__ */ new Date()).getFullYear() }) })
@@ -13280,4 +13280,4 @@ export {
   jl as y,
   _v as z
 };
-//# sourceMappingURL=index-hEEAzWNU.js.map
+//# sourceMappingURL=index-C2vq7AHH.js.map
