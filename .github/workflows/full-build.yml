@@ -21,6 +21,10 @@ concurrency:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
+    env:
+      # The fork publishes its Storybook to the omnitok-marca Pages project
+      # (marca.omnitok.cloud) only once the repo has this secret.
+      HAS_MARCA_PAGES_TOKEN: ${{ secrets.MARCA_PAGES_API_TOKEN != '' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -49,6 +53,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Lint core package
+        run: pnpm --filter @omnitok/ui lint
+
       - name: Test core package
         run: pnpm --filter @omnitok/ui test
 
@@ -64,6 +71,13 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.OMNITOK_CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.OMNITOK_CLOUDFLARE_ACCOUNT_ID }}
+
+      - name: Deploy Storybook to marca.omnitok.cloud
+        if: github.repository == 'mahumadad-omnitok/omnitok-ui-kit' && env.HAS_MARCA_PAGES_TOKEN == 'true'
+        run: pnpm dlx wrangler pages deploy storybook-static --project-name=omnitok-marca --branch=main
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.MARCA_PAGES_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: dec78ef83795f0fda3c2b9d8df86eb36
 
       - name: Deploy MCP Worker
         if: github.repository == 'pervasivemind/omnitok-ui-kit'
@@ -105,3 +119,13 @@ jobs:
           git add .
           git commit -m "Release v${VERSION}" --allow-empty
           git push origin pkg --force
+
+          # Tag the built package so consumers can pin a version (#vX.Y.Z)
+          # instead of following the moving pkg branch. A release without a
+          # version bump keeps the existing tag.
+          if git ls-remote --exit-code --tags origin "refs/tags/v${VERSION}" >/dev/null; then
+            echo "::warning::Tag v${VERSION} already exists; not moved. Bump packages/core version to tag this release."
+          else
+            git tag "v${VERSION}"
+            git push origin "v${VERSION}"
+          fi

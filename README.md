@@ -27,7 +27,7 @@
 ## 📚 Storybook
 Documentacion completa para uso con ejemplos
 
-<a href="https://ui-kit.omnitok.cloud/" target="_blank">https://ui-kit.omnitok.cloud/</a>
+<a href="https://marca.omnitok.cloud/" target="_blank">https://marca.omnitok.cloud/</a> (Marca 2026; el Storybook del kit original 0.2.x sigue en ui-kit.omnitok.cloud)
 
 ## 📦 Instalación
 
@@ -44,13 +44,16 @@ Si tu proyecto usa Tailwind CSS, consulta la sección [4. Configurar Tailwind Pr
 
 ```bash
 # SSH
-npm install git+ssh://git@github.com:pervasivemind/omnitok-ui-kit.git#pkg
+npm install git+ssh://git@github.com:mahumadad-omnitok/omnitok-ui-kit.git#pkg
 
 # HTTPS
-npm install git+https://github.com/pervasivemind/omnitok-ui-kit.git#pkg
+npm install git+https://github.com/mahumadad-omnitok/omnitok-ui-kit.git#pkg
 
 # package.json
-"@omnitok/ui": "git+ssh://git@github.com:pervasivemind/omnitok-ui-kit.git#pkg"
+"@omnitok/ui": "git+ssh://git@github.com:mahumadad-omnitok/omnitok-ui-kit.git#pkg"
+
+# Versión fija (recomendado): cada release tiene su tag, ver CHANGELOG
+"@omnitok/ui": "git+https://github.com/mahumadad-omnitok/omnitok-ui-kit.git#v0.5.2"
 ```
 
 **Para usar componentes drag and drop:**
@@ -163,7 +166,7 @@ https://pnpm.io/installation
 
 ```bash
 # Clonar repositorio
-git clone https://github.com/pervasivemind/omnitok-ui-kit.git
+git clone https://github.com/mahumadad-omnitok/omnitok-ui-kit.git
 
 # Instalar dependencias
 pnpm install
@@ -226,7 +229,7 @@ Visita nuestro **Storybook** para documentación interactiva completa:
 - 📊 **PowerBI & Metabase**: Guías de integración
 - 💡 **AI Analytics**: Ejemplo con panel de insights
 
-**Live Demo**: https://pervasivemind.github.io/omnitok-ui-kit
+**Live Demo**: https://marca.omnitok.cloud
 
 ## 🔗 Integración en Proyectos
 
@@ -307,6 +310,8 @@ Coloca tus logos en la carpeta `public/` de tu proyecto:
 Omnitok UI Kit expone un servidor **MCP (Model Context Protocol)** que permite a editores con IA —como **Cursor**, **Windsurf**, **VS Code con Copilot** u otros clientes MCP— consultar la documentación y especificaciones de los componentes directamente desde el IDE.
 
 **Endpoint**: `https://ui-kit.omnitok.cloud/mcp`
+
+> Este servidor MCP es el del kit original (0.2.x): todavía no conoce Marca 2026, los overlays ni las variantes nuevas de `Button`.
 
 ### Configurar en Cursor
 
@@ -431,8 +436,8 @@ MIT © Omnitok
 
 ## 🔗 Links
 
-- **GitHub**: https://github.com/pervasivemind/omnitok-ui-kit
-- **Storybook**: https://pervasivemind.github.io/omnitok-ui-kit
+- **GitHub**: https://github.com/mahumadad-omnitok/omnitok-ui-kit
+- **Storybook**: https://marca.omnitok.cloud
 - **MCP Server**: https://ui-kit.omnitok.cloud/mcp
 - **NPM**: https://www.npmjs.com/package/@omnitok/ui (cuando se publique)
 

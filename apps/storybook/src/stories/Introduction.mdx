@@ -29,13 +29,16 @@ Si tu proyecto usa Tailwind CSS, consulta la sección [🎯 Tailwind Preset](#-t
 
 ```bash
 # SSH
-npm install git+ssh://git@github.com:pervasivemind/omnitok-ui-kit.git#pkg
+npm install git+ssh://git@github.com:mahumadad-omnitok/omnitok-ui-kit.git#pkg
 
 # HTTPS
-npm install git+https://github.com/pervasivemind/omnitok-ui-kit.git#pkg
+npm install git+https://github.com/mahumadad-omnitok/omnitok-ui-kit.git#pkg
 
 # package.json
-"@omnitok/ui": "git+ssh://git@github.com:pervasivemind/omnitok-ui-kit.git#pkg"
+"@omnitok/ui": "git+ssh://git@github.com:mahumadad-omnitok/omnitok-ui-kit.git#pkg"
+
+# Versión fija (recomendado): cada release tiene su tag, ver CHANGELOG
+"@omnitok/ui": "git+https://github.com/mahumadad-omnitok/omnitok-ui-kit.git#v0.5.2"
 ```
 
 ## 🚀 Uso Básico
@@ -235,7 +238,7 @@ https://pnpm.io/installation
 
 ```bash
 # Clonar repositorio
-git clone https://github.com/pervasivemind/omnitok-ui-kit.git
+git clone https://github.com/mahumadad-omnitok/omnitok-ui-kit.git
 
 # Instalar dependencias
 pnpm install
@@ -306,6 +309,8 @@ Descarga los logos del repositorio (`assets/`) y colócalos en tu carpeta `publi
 Omnitok UI Kit cuenta con un servidor **MCP (Model Context Protocol)** que permite a editores con IA consultar la documentación y especificaciones de los componentes directamente desde el IDE.
 
 **Endpoint**: `https://ui-kit.omnitok.cloud/mcp`
+
+> Este servidor MCP es el del kit original (0.2.x): todavía no conoce Marca 2026, los overlays ni las variantes nuevas de `Button`.
 
 ### Configurar en Cursor
 

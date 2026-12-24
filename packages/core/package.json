@@ -1,6 +1,6 @@
 {
   "name": "@omnitok/ui",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "description": "Omnitok UI Kit - React Component Library",
   "type": "module",
   "main": "./dist/index.cjs",

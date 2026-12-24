@@ -351,8 +351,8 @@ Si tienes problemas:
 
 ## 📞 Soporte
 
-- **Issues**: https://github.com/pervasivemind/omnitok-ui-kit/issues
-- **Documentación**: https://pervasivemind.github.io/omnitok-ui-kit
+- **Issues**: https://github.com/mahumadad-omnitok/omnitok-ui-kit/issues
+- **Documentación**: https://marca.omnitok.cloud
 - **Email**: soporte@omnitok.com
 
 ---
