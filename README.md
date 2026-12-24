@@ -8,10 +8,16 @@ Install directly from GitHub:
 
 ```bash
 # Using npm (SSH)
-npm install git+ssh://git@github.com:pervasivemind/omnitok-ui-kit.git#pkg
+npm install git+ssh://git@github.com:mahumadad-omnitok/omnitok-ui-kit.git#pkg
 
 # Using npm (HTTPS)
-npm install git+https://github.com/pervasivemind/omnitok-ui-kit.git#pkg
+npm install git+https://github.com/mahumadad-omnitok/omnitok-ui-kit.git#pkg
+```
+
+Each release is tagged (`v0.5.2`, ...; see the CHANGELOG). Pin a tag instead of `#pkg` so an install never changes under you:
+
+```bash
+npm install git+https://github.com/mahumadad-omnitok/omnitok-ui-kit.git#v0.5.2
 ```
 
 Or add to your `package.json`:
@@ -19,7 +25,7 @@ Or add to your `package.json`:
 ```json
 {
   "dependencies": {
-    "@omnitok/ui": "git+ssh://git@github.com:pervasivemind/omnitok-ui-kit.git#pkg"
+    "@omnitok/ui": "git+ssh://git@github.com:mahumadad-omnitok/omnitok-ui-kit.git#pkg"
   }
 }
 ```
