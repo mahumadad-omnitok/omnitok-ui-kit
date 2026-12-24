@@ -2,6 +2,16 @@
 
 Versions before 0.3.0: see `git log`.
 
+## 0.5.2
+
+Housekeeping of the fork. No component changes.
+
+### Changed
+- `Header`: the unused `onUserClick` prop is destructured as `_onUserClick`, so it is no longer spread onto the `<header>` element and `eslint` passes. Same behaviour as before (the prop was never used).
+- Every release is tagged `vX.Y.Z` on the built `pkg` commit. Pin a tag (`#v0.5.2`) instead of `#pkg`.
+- Docs point to this repository (`mahumadad-omnitok/omnitok-ui-kit`) and to the Storybook at https://marca.omnitok.cloud.
+- CI runs `eslint` on the package before the tests.
+
 ## 0.5.1
 
 `LoginPage` follows Marca 2026: the CTA is `primary` and the titles use the display font. No props, texts, i18n or layout change.

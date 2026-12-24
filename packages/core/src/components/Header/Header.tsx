@@ -59,7 +59,7 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(
       },
       user,
       userMenuItems,
-      onUserClick,
+      onUserClick: _onUserClick,
       onMenuToggle,
       showMenuToggle = false,
       actions,
